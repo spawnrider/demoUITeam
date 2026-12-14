@@ -1,0 +1,27 @@
+/* Request (24:883) : padding vertical 12, bordure haute default, texte à gauche, badge à droite. */
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Text (24:884) : colonne, écart 2. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  font: var(--font-body-medium);
+  color: var(--color-text-primary);
+}
+
+.meta {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

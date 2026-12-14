@@ -30,3 +30,50 @@
   align-items: center;
   gap: var(--space-4);
 }
+
+/* --- Molécules : largeurs des nœuds du dashboard (24:735) --- */
+
+/* Zone de contenu de la page : 1136 px (Page header 24:804). */
+.pageWidth {
+  width: 1136px;
+}
+
+/* Colonne de la rangée d'actions rapides (24:812) : 272 px. */
+.quickActionWidth {
+  width: 272px;
+}
+
+/* Carte de la ligne 1 (24:843) : 363 × 266, hauteur étirée par la rangée. */
+.cardRow1 {
+  display: flex;
+  flex-direction: column;
+  width: 363px;
+  height: 266px;
+}
+
+.cardRow1 > * {
+  flex: 1;
+}
+
+/* Carte de la ligne 2 (24:898) : 556 px. */
+.cardRow2 {
+  width: 556px;
+}
+
+/* Lignes de liste d'une carte à plat (24:903, 24:924) : 554 px. */
+.flushContent {
+  width: 554px;
+}
+
+/* Pile verticale (soldes, actions). */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Texte de pied de carte des stories (« Next step… » 24:897, hors périmètre des molécules). */
+.note {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,48 @@
+/* Quick action (24:813) : padding 14/16, écart 12, bordure 1 px default, rayon 12, fond surface.
+ * Q1 : hauteur naturelle (70 px) et bordure basse complète, la rangée 24:812 la coupait à 68 px.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover inventé. */
+.action {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3-5) var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Pastille d'icône (24:814) : disque 40 brand-50, icône 18 brand-600. */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Dimension de composant, sans token dédié (comme l'Avatar 40). */
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-50);
+  color: var(--color-brand-600);
+}
+
+/* Text (24:817) : colonne, écart 2. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  font: var(--font-body-semibold);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
