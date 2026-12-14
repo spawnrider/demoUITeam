@@ -85,6 +85,14 @@
 
 /* --- Organismes --- */
 
+/* Ligne 1 du dashboard (24:843) : 3 colonnes égales de 362.67 px, écart 24, hauteurs étirées (266). */
+.row1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+  width: 1136px;
+}
+
 /* Ligne 2 du dashboard (24:898) : 2 colonnes égales de 556 px, écart 24. */
 .row2 {
   display: grid;
