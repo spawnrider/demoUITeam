@@ -1,0 +1,20 @@
+/* icon/bell (24:795) : cloche 20 text-secondary.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover inventé. */
+.button {
+  position: relative;
+  display: inline-flex;
+  color: var(--color-text-secondary);
+}
+
+/* Unread dot (24:798) : disque 9 px status/rejected-fg, contour 2 px bg/surface, en surimpression
+ * à x 11, y -1 dans la boîte de 20 px. Dimensions sans token (Q11). */
+.dot {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  background: var(--color-status-rejected-fg);
+}

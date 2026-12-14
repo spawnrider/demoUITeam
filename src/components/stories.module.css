@@ -14,6 +14,21 @@
   width: 321px;
 }
 
+/* Largeur de contenu de la sidebar (22:700) : 240 px moins 2 × 16 px de padding. */
+.sidebarContent {
+  width: 208px;
+}
+
+/* Largeur du champ de recherche de la top bar (24:787). */
+.searchSlot {
+  width: 320px;
+}
+
+/* Largeur de la colonne Main (24:785) : 1440 px moins la sidebar de 240 px, pour les organismes. */
+.mainContent {
+  width: 1200px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
@@ -77,4 +92,22 @@
   align-items: start;
   gap: var(--space-6);
   width: 1136px;
+}
+
+/* Emplacement factice du contenu de l'AppShell : les blocs reprennent la hauteur
+ * des rangées du dashboard (24:803), le vrai contenu relève de l'écran (UIT-13). */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font: var(--font-caption);
+}
+
+/* Hauteur de la maquette (24:735) : la sidebar (22:700) occupe 240 × 900. */
+.sidebarFrame {
+  display: flex;
+  height: 900px;
 }

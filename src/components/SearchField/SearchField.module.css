@@ -1,0 +1,40 @@
+/* Search (24:787) : padding 8/12, écart 8, bordure default, rayon 8, icône 16, texte 14/20.
+ * Largeur fluide : le parent fixe la largeur (320 px dans la top bar). */
+.field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+}
+
+/* Q5 : même anneau que le focus global, porté par tout le champ plutôt que par la zone de saisie. */
+.field:focus-within {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  outline: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Pas de bouton d'effacement natif : il n'est pas dans la maquette. */
+.input::-webkit-search-cancel-button {
+  appearance: none;
+}

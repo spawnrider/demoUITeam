@@ -85,6 +85,8 @@
   /* PROVISOIRE (Q11) — styles hors échelle utilisés tels quels dans la maquette */
   --font-caption-semibold: 600 12px/16px var(--font-family-base); /* pastille de rôle 24:794, initiales d'avatar 24:801 */
   --font-title-bold: 700 18px/26px var(--font-family-base); /* logotype « Cadence » 0:689 */
+  --font-label-semibold: 600 13px/16px var(--font-family-base); /* nom du profil de la sidebar 0:730 (13 · 600, interligne auto) */
+  --font-micro: 400 11px/13px var(--font-family-base); /* rôle du profil de la sidebar 0:731 (11 · 400, interligne auto) */
 
   /* ---------------------------------------------------------------------
    * Espacements — Style guide › Spacing and radius (23:885), grille de 8 px
