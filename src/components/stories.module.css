@@ -30,3 +30,9 @@
   align-items: center;
   gap: var(--space-4);
 }
+
+/* Hauteur de la maquette (24:735) : la sidebar (22:700) occupe 240 × 900. */
+.sidebarFrame {
+  display: flex;
+  height: 900px;
+}
