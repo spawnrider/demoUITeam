@@ -1,0 +1,31 @@
+/* Person (24:903) : padding 12/20, écart 12, bordure haute default, avatar 32 puis texte. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Text (24:906) : colonne, écart 1 px dans la maquette — sans token (à arbitrer, Q11). */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name {
+  font: var(--font-body-medium);
+  color: var(--color-text-primary);
+}
+
+.meta {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

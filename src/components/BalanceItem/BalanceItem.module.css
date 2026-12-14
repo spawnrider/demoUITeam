@@ -1,0 +1,29 @@
+/* Balance (24:861) : colonne, écart 6 ; ligne libellé / valeur puis barre (ProgressBar). */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+/* Row (24:862) : libellé à gauche, valeur à droite, alignés en haut. */
+.row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.label {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+/* Valeur (24:864) : 13 px Regular, interligne « Auto » — style hors échelle (Q11),
+ * dérivé de Label / 13 pour ne pas répéter la taille. */
+.value {
+  font: var(--font-label);
+  font-weight: var(--font-weight-regular);
+  line-height: normal;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}

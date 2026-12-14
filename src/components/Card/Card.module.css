@@ -1,0 +1,49 @@
+/* Card (24:844, 24:899) : fond surface, bordure 1 px default, rayon 12, colonne. */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  /* Les lignes à bordure haute restent dans les coins arrondis. */
+  overflow: hidden;
+}
+
+/* Rembourrée (24:844) : padding 20, écart vertical 14. */
+.padded {
+  gap: var(--space-3-5);
+  padding: var(--space-5);
+}
+
+/* Dans la maquette, les lignes de liste sont des enfants directs de la carte (24:879) :
+ * la liste qui les regroupe reprend le même écart de 14 entre elles. */
+.padded > ul,
+.padded > ol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3-5);
+}
+
+/* À plat (24:899) : aucun padding ni écart, l'en-tête et les lignes portent le leur. */
+.flush {
+  gap: 0;
+}
+
+/* CardHeader (24:845) : titre et action alignés au centre, aux deux extrémités. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* En-tête d'une carte à plat (24:900) : padding 16/20. */
+.flush > .header {
+  padding: var(--space-4) var(--space-5);
+}
+
+.title {
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+}
