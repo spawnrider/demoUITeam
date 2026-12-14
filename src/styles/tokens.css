@@ -1,0 +1,122 @@
+/*
+ * Design tokens — Cadence (maquette « Leave Management Module – Concept »)
+ *
+ * Source : fichier Figma joint à UIT-1, lu avec OpenPencil.
+ *   - Couleurs : variables Figma, collection `Colors` (1:3), mode `Light`
+ *     (base : `openpencil tokens <fig> --format css`).
+ *   - Typographie, espacements, rayons, ombre : page « Style guide » (23:684),
+ *     non déclarés en variables Figma, transcrits depuis le Style guide.
+ *
+ * Chaque token indique en commentaire sa correspondance Figma :
+ *   variable Figma (id) · nom dans le Style guide.
+ * Les tokens marqués « PROVISOIRE (Q11) » ne figurent pas dans le Style guide :
+ * ils reprennent des valeurs utilisées telles quelles dans la maquette et restent à arbitrer.
+ */
+
+:root {
+  /* ---------------------------------------------------------------------
+   * Couleurs — 28 variables Figma (collection Colors 1:3, mode Light)
+   * ------------------------------------------------------------------- */
+
+  /* Fonds et bordures */
+  --color-bg-app: #f4f8fc; /* bg/app (1:4) · Page */
+  --color-bg-surface: #ffffff; /* bg/surface (1:5) · Surface */
+  --color-border-default: #d3e2f0; /* border/default (1:6) · Line */
+  --color-border-strong: #7da0ca; /* border/strong (1:7) · Blue 300 */
+
+  /* Texte */
+  --color-text-primary: #021024; /* text/primary (1:8) · Navy 950 */
+  --color-text-secondary: #4a5f7a; /* text/secondary (1:9) · Muted text */
+  --color-text-inverse: #ffffff; /* text/inverse (1:10) */
+
+  /* Marque et accent */
+  --color-brand-600: #052659; /* brand/600 (1:11) · Navy 800 */
+  --color-brand-50: #c1e8ff; /* brand/50 (1:12) · Sky 100 */
+  --color-brand-700: #021024; /* brand/700 (1:13) · Navy 950 — même valeur que text/primary */
+  --color-accent-500: #5483b3; /* accent/500 (19:492) · Blue 500 */
+  --color-progress-track: #d3e2f0; /* progress/track (1:14) — même valeur que border/default */
+
+  /* Statuts de demande (Status badge 1:35) */
+  --color-status-pending-bg: #fef3c7; /* status/pending-bg (1:15) · Pending */
+  --color-status-pending-fg: #92400e; /* status/pending-fg (1:16) · Pending */
+  --color-status-approved-bg: #dcfce7; /* status/approved-bg (1:17) · Approved */
+  --color-status-approved-fg: #166534; /* status/approved-fg (1:18) · Approved */
+  --color-status-rejected-bg: #fee2e2; /* status/rejected-bg (1:19) · Rejected */
+  --color-status-rejected-fg: #991b1b; /* status/rejected-fg (1:20) · Rejected */
+  --color-status-cancelled-bg: #f2f4f7; /* status/cancelled-bg (1:21) · Cancelled */
+  --color-status-cancelled-fg: #475467; /* status/cancelled-fg (1:22) · Cancelled */
+
+  /* Types de congé (calendriers, autres écrans) */
+  --color-type-casual-bg: #c1e8ff; /* type/casual-bg (10:312) */
+  --color-type-casual-fg: #052659; /* type/casual-fg (10:313) */
+  --color-type-sick-bg: #fce7f3; /* type/sick-bg (10:314) */
+  --color-type-sick-fg: #9d174d; /* type/sick-fg (10:315) */
+  --color-type-earned-bg: #dcfce7; /* type/earned-bg (10:316) */
+  --color-type-earned-fg: #166534; /* type/earned-fg (10:317) */
+  --color-type-holiday-bg: #f2f4f7; /* type/holiday-bg (10:318) */
+  --color-type-holiday-fg: #475467; /* type/holiday-fg (10:319) */
+
+  /* ---------------------------------------------------------------------
+   * Typographie — Style guide › Typography (23:769), police Inter
+   * Raccourcis `font` : graisse taille/interligne famille.
+   * ------------------------------------------------------------------- */
+  --font-family-base:
+    'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif; /* Typeface (23:773) · Inter */
+
+  --font-weight-regular: 400; /* Regular */
+  --font-weight-medium: 500; /* Medium */
+  --font-weight-semibold: 600; /* Semi Bold */
+  --font-weight-bold: 700; /* Bold — logo et grands affichages */
+
+  --font-display: 600 32px/40px var(--font-family-base); /* Display / 32 (23:782) · 32/40 Semi Bold */
+  --font-heading: 600 24px/32px var(--font-family-base); /* Heading / 24 (23:791) · 24/32 Semi Bold */
+  --font-title: 600 18px/26px var(--font-family-base); /* Title / 18 (23:800) · 18/26 Semi Bold */
+  --font-subtitle: 600 16px/24px var(--font-family-base); /* Subtitle / 16 (23:809) · 16/24 Semi Bold */
+  --font-body: 400 14px/20px var(--font-family-base); /* Body / 14 Regular (23:818) · 14/20 */
+  --font-body-medium: 500 14px/20px var(--font-family-base); /* Body / 14 Medium (23:827) · 14/20 */
+  --font-body-semibold: 600 14px/20px var(--font-family-base); /* Body / 14 Semibold (23:836) · 14/20 */
+  --font-label: 500 13px/18px var(--font-family-base); /* Label / 13 Medium (23:845) · 13/18 */
+  --font-caption: 400 12px/16px var(--font-family-base); /* Caption / 12 Regular (23:854) · 12/16 */
+  --font-caption-medium: 500 12px/16px var(--font-family-base); /* Caption / 12 Medium (23:863) · 12/16 */
+  --font-overline: 500 10px/14px var(--font-family-base); /* Overline / 10 (23:872) · 10/14 Medium, +8 % tracking, majuscules */
+  --letter-spacing-overline: 0.08em; /* Overline / 10 · +8 % tracking (ex. « MENU » 0:692) */
+
+  /* PROVISOIRE (Q11) — styles hors échelle utilisés tels quels dans la maquette */
+  --font-caption-semibold: 600 12px/16px var(--font-family-base); /* pastille de rôle 24:794, initiales d'avatar 24:801 */
+  --font-title-bold: 700 18px/26px var(--font-family-base); /* logotype « Cadence » 0:689 */
+
+  /* ---------------------------------------------------------------------
+   * Espacements — Style guide › Spacing and radius (23:885), grille de 8 px
+   * ------------------------------------------------------------------- */
+  --space-1: 4px; /* 4 (23:889) */
+  --space-2: 8px; /* 8 (23:892) */
+  --space-3: 12px; /* 12 (23:895) */
+  --space-4: 16px; /* 16 (23:898) */
+  --space-6: 24px; /* 24 (23:901) */
+  --space-8: 32px; /* 32 (23:904) */
+
+  /* PROVISOIRE (Q11) — pas hors grille utilisés sur le dashboard (24:735) */
+  --space-0-5: 2px; /* texte des lignes de liste (écart titre / méta) */
+  --space-1-5: 6px; /* Status badge, soldes */
+  --space-2-5: 10px; /* padding vertical boutons et navigation, pastilles, profil */
+  --space-3-5: 14px; /* écart vertical des cartes, padding vertical des actions rapides */
+  --space-5: 20px; /* padding des cartes */
+
+  /* ---------------------------------------------------------------------
+   * Rayons — Style guide › Spacing and radius (23:905)
+   * ------------------------------------------------------------------- */
+  --radius-sm: 8px; /* 8 · Buttons, inputs (23:908) */
+  --radius-md: 12px; /* 12 · Cards, panels (23:911) */
+  --radius-full: 999px; /* 999 · Pills, avatars (23:914) */
+
+  /* PROVISOIRE (Q11) — rayons hors Style guide */
+  --radius-xs: 4px; /* barres de progression (24:852) */
+  --radius-sm-plus: 10px; /* carte de profil de la sidebar (0:726) */
+
+  /* ---------------------------------------------------------------------
+   * Ombres — Style guide › Elevation « Toasts and menus only » (Toast 23:917)
+   * Valeur exportée telle quelle (flou 20.64px, cf. Q11).
+   * ------------------------------------------------------------------- */
+  --shadow-overlay: 0 8px 20.64px -4px rgba(3, 15, 36, 0.14); /* Elevation · Toast (23:917) */
+}
