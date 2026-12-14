@@ -5,6 +5,17 @@ import type { Announcement } from '../components/AnnouncementsCard/Announcements
 import type { TodayCardProps } from '../components/TodayCard/TodayCard.tsx'
 import type { LeaveBalance } from '../components/LeaveBalanceCard/LeaveBalanceCard.tsx'
 import type { LeaveRequest } from '../components/MyRequestsCard/MyRequestsCard.tsx'
+import type { DashboardUser, EmployeeDashboardData } from '../screens/EmployeeDashboard/EmployeeDashboard.tsx'
+
+/** Utilisateur connecté (sidebar 0:726, top bar 24:799, en-tête 24:804). */
+export const user: DashboardUser = {
+  name: 'Priya Nair',
+  firstName: 'Priya',
+  initials: 'PN',
+  jobTitle: 'Product designer',
+  team: 'Product design',
+  role: 'Employee',
+}
 
 /** Quick actions (24:812). */
 export const quickActions: QuickActionItem[] = [
@@ -50,3 +61,18 @@ export const announcements: Announcement[] = [
   { id: 'appraisal', title: 'Year-end appraisal forms are open', postedOn: '7 Dec', author: 'HR' },
   { id: 'carry-forward', title: 'Earned leave carry-forward is now up to 10 days', postedOn: '1 Dec', author: 'HR' },
 ]
+
+/** Écran complet (24:735). Date et salutation figées comme dans la maquette (Q9). */
+export const employeeDashboard: EmployeeDashboardData = {
+  user,
+  greeting: 'Good morning',
+  dateLabel: 'Monday, 14 December',
+  hasUnreadNotifications: true,
+  quickActions,
+  today,
+  leaveBalances,
+  requests: myRequests,
+  nextStep,
+  peopleOut,
+  announcements,
+}
