@@ -1,0 +1,26 @@
+/* Top bar (24:786) : hauteur 64, padding horizontal 32, fond bg/surface, bordure basse border/default.
+ * Recherche à gauche, groupe de droite (24:792) en bout de ligne avec un écart 16.
+ * Hauteur 64 et largeur de recherche 320 sans token (à arbitrer, Q11). */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  height: 64px;
+  padding: 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
+
+/* Search (24:787) : 320 px, peut rétrécir si la barre manque de place. */
+.search {
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+.right {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+}
