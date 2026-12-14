@@ -1,0 +1,16 @@
+/* Ligne 1 (24:843) : Today, Leave balance, My requests, 3 colonnes égales, écart 24.
+ * Les cartes s'étirent à la hauteur de la plus haute (266 px dans la maquette). */
+.row1 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+/* Ligne 2 (24:898) : Who is out, Announcements, 2 colonnes égales, écart 24.
+ * Hauteurs naturelles, comme dans la maquette (244 / 247 px, Q2). */
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+}
