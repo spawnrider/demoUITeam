@@ -82,3 +82,9 @@
   font: var(--font-caption);
   color: var(--color-text-secondary);
 }
+
+/* Hauteur de la maquette (24:735) : la sidebar (22:700) occupe 240 × 900. */
+.sidebarFrame {
+  display: flex;
+  height: 900px;
+}

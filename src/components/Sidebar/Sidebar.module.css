@@ -1,0 +1,74 @@
+/* Sidebar / Employee (22:700) : largeur 240, padding 16, écart 4, fond surface, bordure droite.
+ * Largeur 240 px sans token (dimension propre au composant). */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 240px;
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--color-bg-surface);
+  border-right: 1px solid var(--color-border-default);
+}
+
+/* Logo (0:686) : padding 8, écart 10. La marge reproduit l'espaceur 0:690
+ * (12 px) et l'écart qui le suit (4 px). */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2);
+  margin-block-end: var(--space-4);
+}
+
+/* Repère : carré 32, brand-600, rayon 8, « C » 16 · 700 inverse. */
+.mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-600);
+  color: var(--color-text-inverse);
+  font: var(--font-subtitle);
+  font-weight: var(--font-weight-bold);
+}
+
+.brand {
+  color: var(--color-text-primary);
+  font: var(--font-title-bold);
+}
+
+/* Navigation : occupe la hauteur restante, l'espaceur flexible 0:720 pousse le pied en bas. */
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 0;
+}
+
+/* Libellé de groupe (0:691) : hauteur 24, retrait 12, overline text-secondary. */
+.groupLabel {
+  display: flex;
+  align-items: center;
+  min-height: var(--space-6);
+  padding-inline: var(--space-3);
+  color: var(--color-text-secondary);
+  font: var(--font-overline);
+  letter-spacing: var(--letter-spacing-overline);
+  text-transform: uppercase;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.footer {
+  margin-block-start: auto;
+}
