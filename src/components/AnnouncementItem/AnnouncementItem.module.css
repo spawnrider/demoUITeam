@@ -1,0 +1,18 @@
+/* Announcement (24:924) : colonne, padding 12/20, écart 2, bordure haute default. */
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  padding: var(--space-3) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.title {
+  font: var(--font-body-medium);
+  color: var(--color-text-primary);
+}
+
+.meta {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

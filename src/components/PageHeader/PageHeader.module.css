@@ -1,0 +1,32 @@
+/* Page header (24:804) : titres (24:805) à gauche, actions à droite, centrés verticalement. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Titles (24:805) : colonne, écart 4. */
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.title {
+  font: var(--font-heading);
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-shrink: 0;
+}
