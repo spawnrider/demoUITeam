@@ -1,0 +1,22 @@
+/* Conteneurs communs aux stories des atomes. */
+.canvas {
+  padding: var(--space-6);
+}
+
+/* Fond des cartes, où se trouvent la plupart des atomes dans la maquette. */
+.surface {
+  padding: var(--space-6);
+  background: var(--color-bg-surface);
+}
+
+/* Largeur de contenu de la carte Today (24:844) : 321 px, pour les atomes fluides. */
+.cardContent {
+  width: 321px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}

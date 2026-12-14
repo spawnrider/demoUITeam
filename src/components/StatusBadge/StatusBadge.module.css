@@ -1,0 +1,40 @@
+/* Status badge (1:35) : point 6 px + libellé Caption / 12 Medium, padding 4/10, écart 6, rayon complet. */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: var(--space-1) var(--space-2-5);
+  border-radius: var(--radius-full);
+  font: var(--font-caption-medium);
+  /* Interligne « Auto » dans Figma (badge de 23 px de haut) et non 16 px. */
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.dot {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  border-radius: var(--radius-full);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge[data-status='pending'] {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending-fg);
+}
+
+.badge[data-status='approved'] {
+  background: var(--color-status-approved-bg);
+  color: var(--color-status-approved-fg);
+}
+
+.badge[data-status='rejected'] {
+  background: var(--color-status-rejected-bg);
+  color: var(--color-status-rejected-fg);
+}
+
+.badge[data-status='cancelled'] {
+  background: var(--color-status-cancelled-bg);
+  color: var(--color-status-cancelled-fg);
+}

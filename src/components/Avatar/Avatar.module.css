@@ -1,0 +1,28 @@
+/* Avatar (24:800, 0:727, 23:957) : disque brand-50, initiales 12/16 · 600 brand-700 centrées. */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+  font: var(--font-caption-semibold);
+  user-select: none;
+}
+
+/* Tailles de composant, sans token dédié (les tokens d'espacement ne décrivent pas des dimensions). */
+.avatar[data-size='32'] {
+  width: 32px;
+  height: 32px;
+}
+
+.avatar[data-size='36'] {
+  width: 36px;
+  height: 36px;
+}
+
+.avatar[data-size='40'] {
+  width: 40px;
+  height: 40px;
+}
