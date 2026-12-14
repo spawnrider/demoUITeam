@@ -13,6 +13,33 @@ npm run build      # typecheck + build de production
 npm run lint       # oxlint
 npm run typecheck  # tsc -b
 npm test           # Vitest + Testing Library (jsdom)
+npm run storybook        # catalogue des composants sur http://localhost:6006
+npm run build-storybook  # build statique dans storybook-static/
+```
+
+## Storybook
+
+Storybook (`@storybook/react-vite`) réutilise `vite.config.ts`. `.storybook/preview.ts` charge les mêmes styles globaux que l'app (police Inter, `reset.css`, `tokens.css`) : une story a le même rendu que dans l'app.
+
+- **Addons** : a11y (onglet « Accessibility » sous chaque story) ; viewport avec l'option « Desktop 1440 × 900 (maquette) ».
+- **Arborescence** (ordre de la barre latérale) : `Fondations/`, `Atomes/`, `Molécules/`, `Organismes/`, `Écrans/`.
+- **Modèle** : `src/foundations/Tokens.stories.tsx` (`Fondations/Tokens`).
+
+### Convention des stories
+
+- Une story par composant : `<Composant>.stories.tsx`, à côté de `<Composant>.tsx`.
+- `title` = niveau + nom du composant, par exemple `Atomes/StatusBadge` ou `Écrans/DashboardEmploye`.
+- Une story exportée par variante et par état listés dans la découpe (`DECOMPOSITION.md` de UIT-2), par exemple `Pending`, `Approved`, `Hover`, `Disabled`.
+- Les props sont exposées via `args` (valeurs par défaut dans `meta.args`, surchargées par story) et `argTypes` (`control: 'select'` pour les unions, `action` pour les callbacks).
+- Données mockées uniquement, importées depuis des fixtures locales.
+- Les stories `Écrans/` se rendent au format de la maquette :
+
+```tsx
+const meta = {
+  title: 'Écrans/DashboardEmploye',
+  component: DashboardEmploye,
+  globals: { viewport: { value: 'desktop' } },
+} satisfies Meta<typeof DashboardEmploye>
 ```
 
 ## Design tokens
