@@ -67,3 +67,14 @@
   font: var(--font-caption);
   color: var(--color-text-secondary);
 }
+
+/* --- Organismes --- */
+
+/* Ligne 2 du dashboard (24:898) : 2 colonnes égales de 556 px, écart 24. */
+.row2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+  width: 1136px;
+}
