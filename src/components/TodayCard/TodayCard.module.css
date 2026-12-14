@@ -1,0 +1,22 @@
+/* Time (24:849) : heure et « checked in » alignés en bas, écart 8. */
+.time {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+.clock {
+  font: var(--font-display);
+  color: var(--color-text-primary);
+}
+
+.status {
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+/* Légende (24:854) : Caption / 12, secondaire. */
+.worked {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

@@ -1,0 +1,5 @@
+/* Next step (24:897) : Caption / 12, secondaire, sur toute la largeur. */
+.nextStep {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

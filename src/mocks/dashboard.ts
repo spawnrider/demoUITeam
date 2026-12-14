@@ -2,6 +2,9 @@
 import type { QuickActionItem } from '../components/QuickActionsBar/QuickActionsBar.tsx'
 import type { WhoIsOutPerson } from '../components/WhoIsOutCard/WhoIsOutCard.tsx'
 import type { Announcement } from '../components/AnnouncementsCard/AnnouncementsCard.tsx'
+import type { TodayCardProps } from '../components/TodayCard/TodayCard.tsx'
+import type { LeaveBalance } from '../components/LeaveBalanceCard/LeaveBalanceCard.tsx'
+import type { LeaveRequest } from '../components/MyRequestsCard/MyRequestsCard.tsx'
 
 /** Quick actions (24:812). */
 export const quickActions: QuickActionItem[] = [
@@ -10,6 +13,29 @@ export const quickActions: QuickActionItem[] = [
   { id: 'payslip', icon: 'download', title: 'Download payslip', description: 'November 2026', href: '#payslip' },
   { id: 'profile', icon: 'user', title: 'Update profile', description: 'Contact and bank details', href: '#profile' },
 ]
+
+/** Today (24:844) : pointé à 09:12, 3h 05m sur 8h. */
+export const today: Omit<TodayCardProps, 'onCheckOut'> = {
+  checkInTime: '09:12',
+  workedMinutes: 185,
+  targetMinutes: 480,
+  punctuality: 'on-time',
+}
+
+/** Leave balance (24:857). */
+export const leaveBalances: LeaveBalance[] = [
+  { id: 'casual', label: 'Casual leave', remaining: 8, total: 12 },
+  { id: 'sick', label: 'Sick leave', remaining: 5, total: 8 },
+  { id: 'earned', label: 'Earned leave', remaining: 14, total: 18 },
+]
+
+/** My requests (24:879). */
+export const myRequests: LeaveRequest[] = [
+  { id: 'casual-dec-18', leaveType: 'Casual leave', dateLabel: '18–19 Dec', durationLabel: '2 days', status: 'pending' },
+  { id: 'sick-dec-02', leaveType: 'Sick leave', dateLabel: '02 Dec', durationLabel: '1 day', status: 'approved' },
+]
+
+export const nextStep = 'Next step: Rahul Mehta is reviewing your Casual leave request.'
 
 /** Who is out this week (24:899). */
 export const peopleOut: WhoIsOutPerson[] = [
