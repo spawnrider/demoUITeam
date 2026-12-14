@@ -1,0 +1,16 @@
+/* User (24:799) : avatar 32, écart 8, nom 14/20 · 500 text-primary. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.avatar {
+  display: flex;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font: var(--font-body-medium);
+  white-space: nowrap;
+}
