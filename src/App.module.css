@@ -1,0 +1,36 @@
+/* Liens de l'app de démo (hors maquette). */
+
+/* Page des tokens : barre de liens visible au-dessus de la page. */
+.demoNav {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-3) var(--space-8);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+  font: var(--font-label);
+}
+
+.demoNav a,
+.skipNav a {
+  color: var(--color-brand-600);
+}
+
+/* Dashboard : liens masqués visuellement, affichés en surimpression quand l'un d'eux a le focus. */
+.skipNav a {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-overlay);
+  font: var(--font-label);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipNav a:focus-visible {
+  clip-path: none;
+}
