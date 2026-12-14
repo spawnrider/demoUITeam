@@ -1,0 +1,35 @@
+.canvas {
+  padding: var(--space-6);
+}
+
+.tone {
+  display: inline-block;
+}
+
+.tone[data-tone='secondary'] {
+  color: var(--color-text-secondary);
+}
+
+.tone[data-tone='brand'] {
+  color: var(--color-brand-600);
+}
+
+.tone[data-tone='inverse'] {
+  color: var(--color-text-inverse);
+  background: var(--color-brand-600);
+}
+
+.catalogue {
+  border-collapse: collapse;
+  font: var(--font-body);
+}
+
+.catalogue th,
+.catalogue td {
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+}
+
+.catalogue td {
+  vertical-align: middle;
+}
