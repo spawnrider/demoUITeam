@@ -83,6 +83,18 @@
   color: var(--color-text-secondary);
 }
 
+/* Emplacement factice du contenu de l'AppShell : les blocs reprennent la hauteur
+ * des rangées du dashboard (24:803), le vrai contenu relève de l'écran (UIT-13). */
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font: var(--font-caption);
+}
+
 /* Hauteur de la maquette (24:735) : la sidebar (22:700) occupe 240 × 900. */
 .sidebarFrame {
   display: flex;
