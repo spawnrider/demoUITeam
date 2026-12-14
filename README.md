@@ -4,6 +4,26 @@ Intégration React de la maquette Figma « Leave Management Module – Concept �
 
 Stack : Vite + React + TypeScript, styles en **CSS Modules** (`*.module.css`), tokens en variables CSS globales, police Inter auto-hébergée (`@fontsource/inter`). Données mockées, pas de backend.
 
+## Installation et lancement
+
+Prérequis : Node.js 20.19+ (ou 22.12+) et npm.
+
+```sh
+git clone https://github.com/spawnrider/demoUITeam.git && cd demoUITeam
+npm install
+npm run dev          # app de démo : http://localhost:5173 (dashboard employé)
+npm run storybook    # catalogue des composants : http://localhost:6006
+```
+
+## App de démo
+
+`npm run dev` affiche l'écran **Employee / Dashboard** (`24:735`, 1440 × 900) avec les données mockées de `src/mocks/dashboard.ts`, sans backend.
+
+- `/` : dashboard employé (`src/screens/EmployeeDashboard/`). Les cibles des liens de navigation, des actions rapides, de « View all » et de « Team calendar » sont factices (Q10) : l'app reste sur le dashboard.
+- `/#/fondations` : page des tokens (`src/foundations/`).
+- **Lien vers Storybook** : au clavier, le premier arrêt de tabulation du dashboard affiche « Catalogue des composants (Storybook) » et « Fondations (tokens) ». Le lien est masqué hors focus pour ne pas modifier l'écran de la maquette. Sur `/#/fondations`, ces liens sont toujours visibles.
+- L'adresse du catalogue vaut `http://localhost:6006` par défaut. Pour la changer (Storybook publié, par exemple), définissez `VITE_STORYBOOK_URL` dans `.env.local`.
+
 ## Commandes
 
 ```sh
@@ -19,6 +39,8 @@ npm run build-storybook  # build statique dans storybook-static/
 
 ## Storybook
 
+Le catalogue contient **117 stories** : `Fondations/Tokens`, les 7 atomes (A1–A7), les 12 molécules (M1–M12, `Card` et `CardHeader` dans la même story), les 9 organismes (O1–O9) et l'écran `Écrans/EmployeeDashboard`. Chaque composant a une story par variante et par état décrits dans la découpe.
+
 Storybook (`@storybook/react-vite`) réutilise `vite.config.ts`. `.storybook/preview.ts` charge les mêmes styles globaux que l'app (police Inter, `reset.css`, `tokens.css`) : une story a le même rendu que dans l'app.
 
 - **Addons** : a11y (onglet « Accessibility » sous chaque story) ; viewport avec l'option « Desktop 1440 × 900 (maquette) ».
@@ -28,7 +50,7 @@ Storybook (`@storybook/react-vite`) réutilise `vite.config.ts`. `.storybook/pre
 ### Convention des stories
 
 - Une story par composant : `<Composant>.stories.tsx`, à côté de `<Composant>.tsx`.
-- `title` = niveau + nom du composant, par exemple `Atomes/StatusBadge` ou `Écrans/DashboardEmploye`.
+- `title` = niveau + nom du composant, par exemple `Atomes/StatusBadge` ou `Écrans/EmployeeDashboard`.
 - Une story exportée par variante et par état listés dans la découpe (`DECOMPOSITION.md` de UIT-2), par exemple `Pending`, `Approved`, `Hover`, `Disabled`.
 - Les props sont exposées via `args` (valeurs par défaut dans `meta.args`, surchargées par story) et `argTypes` (`control: 'select'` pour les unions, `action` pour les callbacks).
 - Données mockées uniquement, importées depuis des fixtures locales.
@@ -36,10 +58,10 @@ Storybook (`@storybook/react-vite`) réutilise `vite.config.ts`. `.storybook/pre
 
 ```tsx
 const meta = {
-  title: 'Écrans/DashboardEmploye',
-  component: DashboardEmploye,
+  title: 'Écrans/EmployeeDashboard',
+  component: EmployeeDashboard,
   globals: { viewport: { value: 'desktop' } },
-} satisfies Meta<typeof DashboardEmploye>
+} satisfies Meta<typeof EmployeeDashboard>
 ```
 
 ## Design tokens
@@ -69,4 +91,13 @@ Usage dans un module CSS :
 }
 ```
 
-La page d'accueil (`src/foundations/`) affiche tous les tokens.
+La page `/#/fondations` de l'app (`src/foundations/`) affiche tous les tokens.
+
+## Tests et qualité
+
+```sh
+npm run lint && npm run typecheck && npm test && npm run build && npm run build-storybook
+```
+
+- Tests unitaires : Vitest + Testing Library (jsdom), un fichier `*.test.tsx` à côté de chaque composant, plus `src/App.test.tsx` pour l'app de démo.
+- Accessibilité : onglet « Accessibility » de Storybook (addon a11y).
