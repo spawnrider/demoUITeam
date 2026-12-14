@@ -1,0 +1,42 @@
+/* Button/primary (24:808, 24:855) : padding 10/16, écart 8, rayon 8, Body / 14 Semibold.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover, pressed ou disabled inventé. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2-5) var(--space-4);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: var(--font-body-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-brand-600);
+  color: var(--color-text-inverse);
+}
+
+/* Button/secondary (23:942) et Button/danger (23:944) : sans fond, contour 1 px border/strong.
+ * Le contour est compté dans la hauteur, comme dans Figma : padding vertical réduit d'autant
+ * pour garder la hauteur de 40 px du bouton primaire. */
+.secondary,
+.danger {
+  background: transparent;
+  border: 1px solid var(--color-border-strong);
+  padding-block: calc(var(--space-2-5) - 1px);
+}
+
+.secondary {
+  color: var(--color-text-primary);
+}
+
+.danger {
+  color: var(--color-status-rejected-fg);
+}
+
+.fullWidth {
+  display: flex;
+  width: 100%;
+}

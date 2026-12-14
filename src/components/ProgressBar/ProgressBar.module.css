@@ -1,0 +1,14 @@
+/* Progress (24:852) : hauteur 8, rayon 4, fond progress/track, remplissage accent/500. */
+.track {
+  width: 100%;
+  height: var(--space-2);
+  border-radius: var(--radius-xs);
+  background: var(--color-progress-track);
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background: var(--color-accent-500);
+}

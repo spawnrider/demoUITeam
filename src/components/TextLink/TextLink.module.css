@@ -1,0 +1,14 @@
+/* View all (24:860) : Label / 13 Medium, brand-600, sans soulignement.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover inventé. */
+.link {
+  /* Boîte de 18 px (interligne), comme le nœud texte Figma. */
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-brand-600);
+  font: var(--font-label);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
