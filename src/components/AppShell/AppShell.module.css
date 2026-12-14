@@ -1,0 +1,38 @@
+/* Employee / Dashboard (24:735) : ligne sans écart, fond bg/app, hauteur de la fenêtre.
+ * Le défilement se fait dans le contenu, sidebar et top bar restent en place
+ * (la maquette coupe le débordement, choix proposé). Pas de point de rupture sous 1440 px (Q8). */
+.shell {
+  display: flex;
+  height: 100dvh;
+  background: var(--color-bg-app);
+}
+
+/* Sidebar (24:736) : pleine hauteur, largeur fixée par le composant passé. */
+.sidebar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Main (24:785) : colonne sans écart qui prend la largeur restante. */
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Content (24:803) : padding 32, écart 24, défile verticalement. */
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-height: 0;
+  padding: var(--space-8);
+  overflow-y: auto;
+}
+
+/* Les blocs gardent leur hauteur et font défiler le contenu au lieu de se tasser. */
+.content > * {
+  flex-shrink: 0;
+}
