@@ -1,0 +1,13 @@
+/* Quick actions (24:812) : colonnes égales (4 × 272 à 1136 px), écart 16.
+ * Q1 : hauteur naturelle des actions (70 px), la rangée de 68 px du .fig coupait leur bordure basse. */
+.bar {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-4);
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
