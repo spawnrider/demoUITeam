@@ -24,6 +24,11 @@
   width: 320px;
 }
 
+/* Largeur de la colonne Main (24:785) : 1440 px moins la sidebar de 240 px, pour les organismes. */
+.mainContent {
+  width: 1200px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;
