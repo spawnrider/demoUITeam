@@ -1,0 +1,42 @@
+/* Profile (0:726) : bordure default, rayon 10, padding 10, écart 10, avatar 36, chevron 16.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover inventé. */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  padding: var(--space-2-5);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm-plus);
+  color: var(--color-text-secondary);
+  text-align: start;
+}
+
+.avatar {
+  display: flex;
+}
+
+/* Texte (0:729) : nom et rôle empilés, écart 1 px (sans token). */
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name,
+.role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font: var(--font-label-semibold);
+}
+
+.role {
+  font: var(--font-micro);
+}

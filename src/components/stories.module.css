@@ -14,6 +14,16 @@
   width: 321px;
 }
 
+/* Largeur de contenu de la sidebar (22:700) : 240 px moins 2 × 16 px de padding. */
+.sidebarContent {
+  width: 208px;
+}
+
+/* Largeur du champ de recherche de la top bar (24:787). */
+.searchSlot {
+  width: 320px;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

@@ -76,6 +76,20 @@ export const typeTokens: TypeEntry[] = [
     spec: '18 / 26 · Bold',
     provisional: true,
   },
+  {
+    token: '--font-label-semibold',
+    figma: 'nom du profil',
+    label: 'Label semibold',
+    spec: '13 / 16 · Semi Bold',
+    provisional: true,
+  },
+  {
+    token: '--font-micro',
+    figma: 'rôle du profil',
+    label: 'Micro',
+    spec: '11 / 13 · Regular',
+    provisional: true,
+  },
 ]
 
 export const spaceTokens: TokenEntry[] = [
