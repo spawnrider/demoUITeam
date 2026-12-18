@@ -1,4 +1,4 @@
-import { colorTokens, radiusTokens, spaceTokens, typeTokens } from './foundations.ts'
+import { aliasTokens, colorTokens, radiusTokens, spaceTokens, typeTokens } from './foundations.ts'
 import styles from './FoundationsPage.module.css'
 
 const cssVar = (token: string) => `var(${token})`
@@ -17,7 +17,7 @@ export function FoundationsPage() {
         <div>
           <h1 className={styles.title}>Cadence — Fondations</h1>
           <p className={styles.subtitle}>
-            Tokens du design system (couleurs, typographie, espacements, rayons, ombre).
+            Tokens du design system (couleurs, alias, typographie, espacements, rayons, ombre).
           </p>
         </div>
       </header>
@@ -34,6 +34,26 @@ export function FoundationsPage() {
               <span className={styles.meta}>{figma}</span>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section className={styles.section} aria-labelledby="aliases">
+        <h2 id="aliases" className={styles.sectionTitle}>
+          Alias sémantiques
+        </h2>
+        <ul className={styles.swatches}>
+          {aliasTokens.map(({ token, figma }) => (
+            <li key={token} className={styles.swatch}>
+              <span className={styles.chip} style={{ backgroundColor: cssVar(token) }} />
+              <code className={styles.token}>{token}</code>
+              <span className={styles.meta}>{figma}</span>
+            </li>
+          ))}
+          <li className={styles.swatch}>
+            <span className={`${styles.chip} ${styles.disabledChip}`} />
+            <code className={styles.token}>--opacity-disabled</code>
+            <span className={styles.meta}>0.45 · bouton désactivé</span>
+          </li>
         </ul>
       </section>
 
