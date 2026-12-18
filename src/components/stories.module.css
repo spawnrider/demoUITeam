@@ -351,3 +351,10 @@
   padding: 0;
   list-style: none;
 }
+
+/* --- UpcomingCard (UIT-29) --- */
+
+/* Carte « Upcoming » (4:177) : 360 px. */
+.upcomingWidth {
+  width: 360px;
+}

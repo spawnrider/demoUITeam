@@ -1,0 +1,29 @@
+/* Liste des événements (4:180) : chaque ligne porte sa bordure haute et son padding. */
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ligne de chargement 9:295 : même gabarit que l'EventItem (padding 14/20, écart 12, bordure haute). */
+.skeletonItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3-5) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Titre et sous-titre en squelette : colonne, écart 6. */
+.skeletonText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+/* Pied 10:1067 : bouton pleine largeur sous les lignes, bordure haute, padding 16. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}

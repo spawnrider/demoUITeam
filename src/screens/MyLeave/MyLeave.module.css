@@ -1,0 +1,15 @@
+/* Balances 4:62 : 4 cartes de solde, colonnes égales, écart 16, hauteurs étirées (157 px). */
+.balances {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Lower 4:93 : « My applications » (4:94) fluide et « Upcoming » (4:177) de 360 px, écart 24,
+ * hauteurs naturelles. La largeur de 360 px n'a pas de token : valeur locale. */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--space-6);
+}
