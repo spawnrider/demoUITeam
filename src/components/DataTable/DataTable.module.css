@@ -121,6 +121,13 @@
   border-top: 1px solid var(--color-border-default);
 }
 
+/* Blocs aux dimensions Figma ; ils rétrécissent si la carte est plus étroite que la rangée
+ * (My Leave à 1280 px), au lieu d'être coupés par la Card. */
+.skeletonRow .skeletonBlock {
+  flex-shrink: 1;
+  min-width: 0;
+}
+
 /* État vide (9:263) : il suit l'en-tête de la carte, sous une bordure haute. */
 .empty {
   border-top: 1px solid var(--color-border-default);

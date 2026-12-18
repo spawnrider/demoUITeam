@@ -113,6 +113,7 @@ export function DataTable<Row>({
                 key={column.key}
                 width={column.skeleton?.width ?? 110}
                 height={column.skeleton?.height ?? 12}
+                className={styles.skeletonBlock}
               />
             ))}
           </div>
