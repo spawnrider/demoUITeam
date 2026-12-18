@@ -1,0 +1,50 @@
+/* Sign in form 24:698 : colonne de 400 px (fluide en dessous), écart 20. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Titles 24:699 : écart 6. */
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+}
+
+/* « Welcome back » 24:700 : Heading / 24 (24/32 · 600). */
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-heading);
+}
+
+/* 24:701 : Body / 14 Regular, text/secondary. */
+.subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body);
+}
+
+/* Options 24:719 : case à gauche, lien à droite. */
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Porte le titre « Non maquetté » sans ajouter de ligne de texte : la ligne garde 18 px (24:719). */
+.forgot {
+  display: flex;
+}
+
+/* Mention 24:733 : 13 Regular centré, text/secondary. */
+.footnote {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+  text-align: center;
+}
