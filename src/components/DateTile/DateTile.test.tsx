@@ -18,4 +18,9 @@ describe('DateTile', () => {
     render(<DateTile day={25} month="Dec" />)
     expect(screen.getByRole('img', { name: '25 Dec' })).toBeInTheDocument()
   })
+
+  it('existe en taille compacte (jours fériés 10:1071)', () => {
+    render(<DateTile day="02" month="Oct" size="sm" />)
+    expect(screen.getByRole('img', { name: '02 Oct' })).toHaveAttribute('data-size', 'sm')
+  })
 })

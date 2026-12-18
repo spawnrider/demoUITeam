@@ -24,3 +24,14 @@
   line-height: normal;
   text-transform: uppercase;
 }
+
+/* Jours fériés 10:1071 : 44 × 44, jour 15 · 600 (interligne auto 18). Ni la taille ni le corps
+ * n'ont de token : valeurs locales. */
+.tile[data-size='sm'] {
+  width: 44px;
+  height: 44px;
+}
+
+.tile[data-size='sm'] .day {
+  font-size: 15px;
+}
