@@ -1,0 +1,31 @@
+/* Stats 6:89 : 4 cartes de statistique, colonnes égales, écart 16. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Lower 6:175 : « Pending requests » (6:176) fluide et « Out today » (6:313) de 360 px, écart 24,
+ * hauteurs naturelles. La largeur de 360 px n'a pas de token : valeur locale. */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+/* Actions 6:191 : Approve puis Reject, écart 8. */
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* Items « Out today » 6:314 : écart avatar / texte de 10, contre 12 sur le dashboard (24:903). */
+.outToday li {
+  gap: var(--space-2-5);
+}
+
+/* Statistiques 6:90 : écart 10, contre 8 sur Attendance (25:820). */
+.stats .stat[data-kind='stat'] {
+  gap: var(--space-2-5);
+}
