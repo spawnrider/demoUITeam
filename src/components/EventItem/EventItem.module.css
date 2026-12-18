@@ -7,6 +7,11 @@
   border-top: 1px solid var(--color-border-default);
 }
 
+/* Jours fériés 10:1070 : padding 12/20. */
+.item[data-size='sm'] {
+  padding-block: var(--space-3);
+}
+
 /* Text 4:184 : colonne, écart 2. */
 .text {
   display: flex;

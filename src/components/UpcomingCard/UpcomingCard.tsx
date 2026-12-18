@@ -1,11 +1,12 @@
 import { useId, type ReactNode } from 'react'
 import { Card } from '../Card/Card.tsx'
 import { CardHeader } from '../Card/CardHeader.tsx'
+import type { DateTileSize } from '../DateTile/DateTile.tsx'
 import { EventItem, type EventItemProps } from '../EventItem/EventItem.tsx'
 import { Skeleton } from '../Skeleton/Skeleton.tsx'
 import styles from './UpcomingCard.module.css'
 
-export interface UpcomingEvent extends Omit<EventItemProps, 'className'> {
+export interface UpcomingEvent extends Omit<EventItemProps, 'className' | 'size'> {
   id: string
 }
 
@@ -15,6 +16,8 @@ export interface UpcomingCardProps {
   events: UpcomingEvent[]
   /** Pied de carte, en général un bouton secondaire pleine largeur (« Add holiday », 10:1067). */
   footer?: ReactNode
+  /** Taille des lignes : md (« Upcoming » 4:180) ou sm (« Company holidays » 10:1070, pavé 44, padding 12/20). */
+  size?: DateTileSize
   /** Chargement (9:295) : lignes de squelettes à la place des événements. */
   loading?: boolean
   /** Nombre de lignes de squelettes (2 dans 9:295). */
@@ -22,11 +25,15 @@ export interface UpcomingCardProps {
   className?: string
 }
 
-/** Carte d'événements à venir (O6, 4:177) : en-tête puis liste d'EventItem à bordure haute. */
+/**
+ * Carte d'événements à venir (O6, 4:177) ou de jours fériés (10:1067) : en-tête puis liste d'EventItem
+ * à bordure haute, pied optionnel.
+ */
 export function UpcomingCard({
   title = 'Upcoming',
   events,
   footer,
+  size = 'md',
   loading = false,
   loadingRows = 2,
   className,
@@ -52,7 +59,7 @@ export function UpcomingCard({
       ) : (
         <ul className={styles.list}>
           {events.map(({ id, ...event }) => (
-            <EventItem key={id} {...event} />
+            <EventItem key={id} {...event} size={size} />
           ))}
         </ul>
       )}

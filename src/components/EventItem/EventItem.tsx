@@ -1,4 +1,4 @@
-import { DateTile } from '../DateTile/DateTile.tsx'
+import { DateTile, type DateTileSize } from '../DateTile/DateTile.tsx'
 import styles from './EventItem.module.css'
 
 export interface EventItemProps {
@@ -12,14 +12,16 @@ export interface EventItemProps {
   title: string
   /** Sous-titre (« Pending approval »). */
   subtitle: string
+  /** md : padding 14/20, pavé 48 (4:180) · sm : padding 12/20, pavé 44 (jours fériés 10:1070). */
+  size?: DateTileSize
   className?: string
 }
 
 /** Ligne d'événement « Upcoming » (4:180), élément `<li>` à placer dans un `<ul>`. */
-export function EventItem({ day, month, dateLabel, title, subtitle, className }: EventItemProps) {
+export function EventItem({ day, month, dateLabel, title, subtitle, size = 'md', className }: EventItemProps) {
   return (
-    <li className={className ? `${styles.item} ${className}` : styles.item}>
-      <DateTile day={day} month={month} label={dateLabel} />
+    <li className={className ? `${styles.item} ${className}` : styles.item} data-size={size}>
+      <DateTile day={day} month={month} label={dateLabel} size={size} />
       <div className={styles.text}>
         <span className={styles.title}>{title}</span>
         <span className={styles.subtitle}>{subtitle}</span>
