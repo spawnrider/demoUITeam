@@ -1,0 +1,126 @@
+/* Conteneur : tableau puis pied (Pagination). Pas de fond ni de contour, la Card flush les porte. */
+.root {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* Colonnes à largeur fixe (cellules Figma), la dernière prend la place restante. */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Cellules (4:103, 4:114) : écart 12 entre colonnes, padding 20 aux extrémités de la ligne.
+ * La largeur donnée est celle du contenu : le padding s'y ajoute (content-box). */
+.table th,
+.table td {
+  box-sizing: content-box;
+  padding-inline: 0 var(--space-3);
+  border-top: 1px solid var(--color-border-default);
+  text-align: start;
+  vertical-align: middle;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-inline-start: var(--space-5);
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-inline-end: var(--space-5);
+}
+
+/* En-tête (4:101, 6:429, 10:637) : fond bg/app, padding 10/20, Caption / 12 Medium
+ * text-secondary. La bordure haute est comptée dans la hauteur de 36 : padding haut réduit de 1. */
+.table th {
+  padding-block: calc(var(--space-2-5) - 1px) var(--space-2-5);
+  background: var(--color-bg-app);
+  color: var(--color-text-secondary);
+  font: var(--font-caption-medium);
+  white-space: nowrap;
+}
+
+/* Lignes (6:465, 25:866) : bordure haute, padding vertical 12, contenu centré. */
+.table td {
+  padding-block: var(--space-3);
+  color: var(--color-text-secondary);
+  font: var(--font-body);
+}
+
+/* « My applications » (4:112) : padding vertical 14. */
+.table[data-density='comfortable'] td {
+  padding-block: var(--space-3-5);
+}
+
+/* Texte fort de la première colonne (« Casual leave » 4:113) : 14 · 500 text-primary. */
+.table td[data-emphasis='primary'] {
+  color: var(--color-text-primary);
+  font: var(--font-body-medium);
+}
+
+.table .alignEnd {
+  text-align: end;
+}
+
+.table .alignCenter {
+  text-align: center;
+}
+
+/* Contenu de cellule en flex : pastilles, interrupteurs et boutons sont centrés sans l'espace
+ * de ligne qu'ajoute un élément inline (ligne de 45 avec un Switch de 20, 10:1018). */
+.cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.alignCenter > .cell {
+  justify-content: center;
+}
+
+.alignEnd > .cell {
+  justify-content: flex-end;
+}
+
+/* Ligne sélectionnée (6:447) : fond brand/50. */
+.table tr[data-selected] td {
+  background: var(--color-brand-50);
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+/* Anneau de focus global, ramené à l'intérieur : la Card coupe ce qui déborde. */
+.clickable:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Ligne de squelettes (9:381) : bordure haute, padding 20, écart 40, blocs centrés. */
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* État vide (9:263) : il suit l'en-tête de la carte, sous une bordure haute. */
+.empty {
+  border-top: 1px solid var(--color-border-default);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

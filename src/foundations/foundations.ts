@@ -121,6 +121,7 @@ export const spaceTokens: TokenEntry[] = [
   { token: '--space-5', figma: '20', provisional: true },
   { token: '--space-6', figma: '24' },
   { token: '--space-8', figma: '32' },
+  { token: '--space-10', figma: '40' },
   { token: '--space-12', figma: '48' },
   { token: '--space-16', figma: '64' },
 ]

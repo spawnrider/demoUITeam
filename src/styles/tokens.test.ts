@@ -57,6 +57,7 @@ describe('tokens.css', () => {
   })
 
   it('complète les espacements et les rayons', () => {
+    expect(value('--space-10')).toBe('40px')
     expect(value('--space-12')).toBe('48px')
     expect(value('--space-16')).toBe('64px')
     expect(value('--radius-2xs')).toBe('2px')
