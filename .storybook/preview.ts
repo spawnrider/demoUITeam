@@ -16,13 +16,18 @@ const preview: Preview = {
       },
     },
     viewport: {
-      // Format de la maquette (frame 24:735). Les stories `Écrans/` l'appliquent
-      // via `globals: { viewport: { value: 'desktop' } }`.
+      // Formats de la maquette (frames 24:735 et 17:484). Les stories `Écrans/` l'appliquent
+      // via `globals: { viewport: { value: 'desktop' } }` ou `'mobile'`.
       options: {
         desktop: {
           name: 'Desktop 1440 × 900 (maquette)',
           styles: { width: '1440px', height: '900px' },
           type: 'desktop',
+        },
+        mobile: {
+          name: 'Mobile 390 × 844 (maquette)',
+          styles: { width: '390px', height: '844px' },
+          type: 'mobile',
         },
       },
     },
