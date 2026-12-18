@@ -1,0 +1,39 @@
+/* Employee 26:953 : avatar 32 puis texte, centrés, écart 10. */
+.cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  min-width: 0;
+}
+
+.avatar {
+  display: flex;
+  flex-shrink: 0;
+}
+
+/* Name 26:956 : colonne, écart 1 px dans la maquette — sans token, comme PersonItem (Q12). */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+/* 26:957 : 14 · 500 / 20 text-primary. */
+.name {
+  font: var(--font-body-medium);
+  color: var(--color-text-primary);
+}
+
+/* 26:958 : 12 · 400 / 16 text-secondary. */
+.secondary {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* 6:200 : mêmes styles, interlignes auto (17 / 15). */
+.cell[data-size='sm'] .name,
+.cell[data-size='sm'] .secondary {
+  line-height: normal;
+}
