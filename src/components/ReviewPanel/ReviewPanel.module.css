@@ -1,0 +1,71 @@
+/* Review panel 6:543 : carte spacieuse (padding 24, écart 16), 400 px de large, sans ombre.
+ * Largeur de composant, sans token. */
+.panel {
+  flex: none;
+  width: 400px;
+}
+
+/* Panel header 6:544 : titre et fermeture aux extrémités, centrés. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* 6:545 : Subtitle / 16 text-primary. */
+.title {
+  margin: 0;
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+}
+
+/* icon/x 6:546 : icône de 18 alignée sur le bord droit du contenu. Le bouton ghost de 32 px
+ * (26:1274) garde sa zone cliquable mais déborde de 7 px de chaque côté, pour ne pas agrandir
+ * l'en-tête (19 px). Débord local, sans token : (32 − 18) / 2. */
+.close {
+  margin: -7px;
+}
+
+/* Lignes 6:554 à 6:566 : enfants directs du panneau, même écart de 16. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+/* Reason 6:569 : libellé puis texte, écart 4. */
+.reason {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+/* 6:570 : Label / 13 Medium text-primary. */
+.reasonLabel {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+/* 6:571 : Body / 14 text-secondary. */
+.reasonText {
+  margin: 0;
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+/* Actions 6:581 : deux boutons de largeur égale, écart 12, alignés en haut. */
+.actions {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+/* Boutons 6:582 / 6:586 : écart icône-libellé de 6 (8 par défaut ; spécificité 0,2,0 pour
+ * passer devant `.button` sans dépendre de l'ordre des feuilles). */
+.actions > .action {
+  flex: 1 1 0;
+  gap: var(--space-1-5);
+}
