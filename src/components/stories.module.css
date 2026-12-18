@@ -359,6 +359,40 @@
   width: 360px;
 }
 
+/* --- Formulaire de demande (UIT-30) --- */
+
+/* Carte du formulaire dans l'écran 5:44 : 752 px. */
+.leaveFormSlot {
+  display: flex;
+  width: 752px;
+}
+
+/* --- WeeklyHoursChart (UIT-31) --- */
+
+/* Contenu de la carte « Hours this week » 25:965 : 340 − 2 × 20 − 2 × 1 = 298 px. */
+.weeklyChartWidth {
+  width: 298px;
+}
+
+/* --- Écran Payslips (UIT-32) --- */
+
+/* Carte « Latest payslip » 25:1072 : 772 px. */
+.payslipCardWidth {
+  width: 772px;
+}
+
+/* Carte « Net pay » 25:1112 : 340 × 261, hauteur étirée par la rangée 25:1071. */
+.netPayCardSlot {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: 261px;
+}
+
+.netPayCardSlot > * {
+  flex: 1;
+}
+
 /* Contenu d'exemple du tiroir : marges de l'en-tête (24). */
 .drawerText {
   padding-inline: var(--space-6);

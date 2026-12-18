@@ -1,0 +1,6 @@
+/* Columns 5:102 : formulaire fluide (752 px à 1440) et résumé de 360 px, alignés en haut, écart 24. */
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+}

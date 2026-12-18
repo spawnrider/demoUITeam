@@ -1,6 +1,6 @@
 # Cadence — app de démo
 
-Intégration React de la maquette Figma « Leave Management Module – Concept » (dashboard employé).
+Intégration React de la maquette Figma « Leave Management Module – Concept » (écrans Employé).
 
 Stack : Vite + React + TypeScript, styles en **CSS Modules** (`*.module.css`), tokens en variables CSS globales, police Inter auto-hébergée (`@fontsource/inter`). Données mockées, pas de backend.
 
@@ -11,18 +11,45 @@ Prérequis : Node.js 20.19+ (ou 22.12+) et npm.
 ```sh
 git clone https://github.com/spawnrider/demoUITeam.git && cd demoUITeam
 npm install
-npm run dev          # app de démo : http://localhost:5173 (dashboard employé)
+npm run dev          # app de démo : http://localhost:5173 (écrans Employé)
 npm run storybook    # catalogue des composants : http://localhost:6006
 ```
 
 ## App de démo
 
-`npm run dev` affiche l'écran **Employee / Dashboard** (`24:735`, 1440 × 900) avec les données mockées de `src/mocks/dashboard.ts`, sans backend.
+`npm run dev` ouvre les écrans **Employé** de la maquette (1440 × 900) avec les données mockées de `src/mocks/`, sans backend. Écrans desktop seulement : largeur minimale 1280 px, défilement horizontal en dessous (Q4).
 
-- `/` : dashboard employé (`src/screens/EmployeeDashboard/`). Les cibles des liens de navigation, des actions rapides, de « View all » et de « Team calendar » sont factices (Q10) : l'app reste sur le dashboard.
-- `/#/fondations` : page des tokens (`src/foundations/`).
-- **Lien vers Storybook** : au clavier, le premier arrêt de tabulation du dashboard affiche « Catalogue des composants (Storybook) » et « Fondations (tokens) ». Le lien est masqué hors focus pour ne pas modifier l'écran de la maquette. Sur `/#/fondations`, ces liens sont toujours visibles.
-- L'adresse du catalogue vaut `http://localhost:6006` par défaut. Pour la changer (Storybook publié, par exemple), définissez `VITE_STORYBOOK_URL` dans `.env.local`.
+### Routes
+
+Routes hash, sans routeur (Q3), définies dans `src/routes.ts` :
+
+| Adresse | Écran | Frame |
+|---|---|---|
+| `/` ou `#/dashboard` | Dashboard | `24:735` |
+| `#/leave` | My Leave | `4:2` |
+| `#/leave?state=empty` · `loading` · `toast` | My Leave : état vide, chargement, toast de succès | `9:174` · `9:295` · `9:541` |
+| `#/leave?state=notifications` | My Leave avec le tiroir des notifications ouvert | `26:1112` |
+| `#/leave/apply` | Apply for leave | `5:44` |
+| `#/leave/apply?state=error` | Apply for leave : solde insuffisant | `9:424` |
+| `#/attendance` | Attendance | `25:736` |
+| `#/payslips` | Payslips | `25:989` |
+| `#/documents`, `#/help`, `#/profile` | page « Écran non maquetté » (Q1) | — |
+| `#/hr/calendar` | page « Écran pas encore intégré » (lot RH) | — |
+| `#/fondations` | page des tokens (`src/foundations/`) | — |
+
+### Navigation
+
+- **Sidebar** : Dashboard, My Leave, Attendance, Payslips, Documents et Help and support mènent à leur route. L'entrée de l'écran courant est active (Apply for leave active *My Leave*).
+- **Liens entre écrans** (Q2) : « Apply for leave » (dashboard, My Leave, état vide) → Apply for leave ; « View all » des cartes *Leave balance* et *My requests* → My Leave ; breadcrumb « My leave » et « Cancel » → My Leave ; « Team calendar » → page du lot RH pas encore intégré. Les actions rapides mènent à Apply for leave, Attendance, Payslips et à la page non maquettée *Update profile*.
+- **Envoi d'une demande** (Q5) : « Submit request » revient sur My Leave, ajoute la demande en *Pending* en tête de *My applications* et affiche le toast « Leave request submitted » (fermeture automatique après 5 s, Q7).
+- **Notifications** : la cloche de la TopBar ouvre le tiroir sur tous les écrans Employé (Q2, Q9). L'état lu / non lu repart des données mockées à chaque changement d'écran.
+- Les autres boutons sans écran (*Regularise*, *Download all*, *Download PDF*…) restent inertes, titrés « Non maquetté » (Q8).
+
+### Barre de démo
+
+Au clavier, le premier arrêt de tabulation affiche la barre de démo : liens « Catalogue des composants (Storybook) », « Fondations (tokens) » et la liste des 10 frames Employé avec leur nœud Figma. Elle reste masquée hors focus pour ne pas modifier les écrans de la maquette. Sur `/#/fondations`, les liens sont toujours visibles.
+
+L'adresse du catalogue vaut `http://localhost:6006` par défaut. Pour la changer (Storybook publié, par exemple), définissez `VITE_STORYBOOK_URL` dans `.env.local`.
 
 ## Commandes
 

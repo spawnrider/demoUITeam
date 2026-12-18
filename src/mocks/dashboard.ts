@@ -20,10 +20,10 @@ export const user: DashboardUser = {
 
 /** Quick actions (24:812). */
 export const quickActions: QuickActionItem[] = [
-  { id: 'apply', icon: 'plus', title: 'Apply for leave', description: 'Plan time off', href: '#apply' },
-  { id: 'attendance', icon: 'clock', title: 'Regularise attendance', description: 'Fix a missed punch', href: '#attendance' },
-  { id: 'payslip', icon: 'download', title: 'Download payslip', description: 'November 2026', href: '#payslip' },
-  { id: 'profile', icon: 'user', title: 'Update profile', description: 'Contact and bank details', href: '#profile' },
+  { id: 'apply', icon: 'plus', title: 'Apply for leave', description: 'Plan time off', href: '#/leave/apply' },
+  { id: 'attendance', icon: 'clock', title: 'Regularise attendance', description: 'Fix a missed punch', href: '#/attendance' },
+  { id: 'payslip', icon: 'download', title: 'Download payslip', description: 'November 2026', href: '#/payslips' },
+  { id: 'profile', icon: 'user', title: 'Update profile', description: 'Contact and bank details', href: '#/profile' },
 ]
 
 /** Today (24:844) : pointé à 09:12, 3h 05m sur 8h. */
