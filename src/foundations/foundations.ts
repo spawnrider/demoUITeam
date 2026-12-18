@@ -90,6 +90,23 @@ export const typeTokens: TypeEntry[] = [
     spec: '11 / 13 · Regular',
     provisional: true,
   },
+  { token: '--font-hero', figma: 'titre du panneau de marque 24:694', label: 'Hero', spec: '44 / 52 · Semi Bold' },
+  { token: '--font-lead', figma: 'accroche 24:695', label: 'Lead', spec: '17 / 21 · Regular' },
+  { token: '--font-logo-lg', figma: 'logotype de connexion 24:692', label: 'Cadence', spec: '22 / 27 · Bold' },
+  {
+    token: '--font-label-strong',
+    figma: 'bouton sm 6:195, titre d’alerte 9:514',
+    label: 'Label strong',
+    spec: '13 / 16 · Semi Bold',
+  },
+  { token: '--font-body-sm', figma: 'Body 13 Regular 26:1294', label: 'Body small', spec: '13 / 16 · Regular' },
+  { token: '--font-micro-medium', figma: 'onglet mobile 17:567', label: 'Micro medium', spec: '11 / 13 · Medium' },
+  {
+    token: '--font-micro-semibold',
+    figma: 'onglet mobile actif 17:572',
+    label: 'Micro semibold',
+    spec: '11 / 13 · Semi Bold',
+  },
 ]
 
 export const spaceTokens: TokenEntry[] = [
@@ -104,12 +121,24 @@ export const spaceTokens: TokenEntry[] = [
   { token: '--space-5', figma: '20', provisional: true },
   { token: '--space-6', figma: '24' },
   { token: '--space-8', figma: '32' },
+  { token: '--space-12', figma: '48' },
+  { token: '--space-16', figma: '64' },
 ]
 
 export const radiusTokens: TokenEntry[] = [
-  { token: '--radius-xs', figma: '4', provisional: true },
+  { token: '--radius-2xs', figma: '2 · mini-barre de solde' },
+  { token: '--radius-xs', figma: '4 · case à cocher, puce' },
+  { token: '--radius-sm-minus', figma: '6 · barres du graphique' },
   { token: '--radius-sm', figma: '8 · Buttons, inputs' },
-  { token: '--radius-sm-plus', figma: '10', provisional: true },
+  { token: '--radius-sm-plus', figma: '10 · profil, logo de connexion' },
   { token: '--radius-md', figma: '12 · Cards, panels' },
   { token: '--radius-full', figma: '999 · Pills, avatars' },
+]
+
+// Alias sémantiques : pas de variable Figma propre, ils pointent sur une couleur
+// existante (`figma` indique la source).
+export const aliasTokens: TokenEntry[] = [
+  { token: '--color-danger', figma: 'status/rejected-fg · erreurs' },
+  { token: '--color-chart-late', figma: 'status/pending-fg · retard' },
+  { token: '--color-scrim', figma: 'text/primary à 45 % · voile' },
 ]

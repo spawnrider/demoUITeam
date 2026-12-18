@@ -85,6 +85,11 @@
   border-radius: var(--radius-sm);
 }
 
+.disabledChip {
+  background-color: var(--color-brand-600);
+  opacity: var(--opacity-disabled);
+}
+
 /* Typographie */
 .typeScale {
   display: flex;
@@ -118,7 +123,7 @@
 
 .scaleRow {
   display: grid;
-  grid-template-columns: 48px 160px 1fr;
+  grid-template-columns: var(--space-16) 160px 1fr;
   align-items: center;
   gap: var(--space-4);
 }
@@ -126,7 +131,7 @@
 .spaceBar {
   height: 16px;
   background-color: var(--color-accent-500);
-  border-radius: 2px;
+  border-radius: var(--radius-2xs);
 }
 
 /* Rayons et ombre */

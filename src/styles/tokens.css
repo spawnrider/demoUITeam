@@ -88,6 +88,17 @@
   --font-label-semibold: 600 13px/16px var(--font-family-base); /* nom du profil de la sidebar 0:730 (13 · 600, interligne auto) */
   --font-micro: 400 11px/13px var(--font-family-base); /* rôle du profil de la sidebar 0:731 (11 · 400, interligne auto) */
 
+  /* Compléments UIT-19 — styles hors Style guide relevés dans les écrans.
+   * Interligne « auto » dans Figma : on reprend la hauteur de ligne calculée par Figma
+   * (hauteur du nœud texte), comme pour les tokens provisoires ci-dessus. */
+  --font-hero: 600 44px/52px var(--font-family-base); /* titre du panneau de marque 24:694 · 44/52 Semi Bold */
+  --font-lead: 400 17px/21px var(--font-family-base); /* accroche de connexion 24:695 · 17 Regular, interligne auto (2 lignes = 42px) */
+  --font-logo-lg: 700 22px/27px var(--font-family-base); /* logotype « Cadence » de connexion 24:692 · 22 Bold, interligne auto */
+  --font-label-strong: 600 13px/16px var(--font-family-base); /* bouton sm « Approve » 6:195, titre d'alerte 9:514 · 13 Semi Bold, interligne auto (bouton de 28px) */
+  --font-micro-medium: 500 11px/13px var(--font-family-base); /* onglet mobile 17:567, « +1 more » 10:482 · 11 Medium, interligne auto */
+  --font-micro-semibold: 600 11px/13px var(--font-family-base); /* onglet mobile actif 17:572 · 11 Semi Bold, interligne auto */
+  --font-body-sm: 400 13px/16px var(--font-family-base); /* Body 13 Regular (Q12) : 25:1117, 26:1294, 5:98 · interligne auto */
+
   /* ---------------------------------------------------------------------
    * Espacements — Style guide › Spacing and radius (23:885), grille de 8 px
    * ------------------------------------------------------------------- */
@@ -97,6 +108,8 @@
   --space-4: 16px; /* 16 (23:898) */
   --space-6: 24px; /* 24 (23:901) */
   --space-8: 32px; /* 32 (23:904) */
+  --space-12: 48px; /* padding vertical de l'état vide 9:266 (grille de 8) */
+  --space-16: 64px; /* padding du panneau de marque 24:685 (grille de 8) */
 
   /* PROVISOIRE (Q11) — pas hors grille utilisés sur le dashboard (24:735) */
   --space-0-5: 2px; /* texte des lignes de liste (écart titre / méta) */
@@ -112,13 +125,24 @@
   --radius-md: 12px; /* 12 · Cards, panels (23:911) */
   --radius-full: 999px; /* 999 · Pills, avatars (23:914) */
 
-  /* PROVISOIRE (Q11) — rayons hors Style guide */
-  --radius-xs: 4px; /* barres de progression (24:852) */
-  --radius-sm-plus: 10px; /* carte de profil de la sidebar (0:726) */
+  /* Rayons hors Style guide, confirmés par la découpe UIT-18 */
+  --radius-2xs: 2px; /* mini-barre de solde 10:655 */
+  --radius-xs: 4px; /* barres de progression 24:852, case à cocher 5:127, puce de calendrier 10:449, squelettes 9:357 */
+  --radius-sm-minus: 6px; /* barres du graphique hebdomadaire 25:973 */
+  --radius-sm-plus: 10px; /* carte de profil de la sidebar 0:726, repère du logo de connexion 24:690 */
 
   /* ---------------------------------------------------------------------
    * Ombres — Style guide › Elevation « Toasts and menus only » (Toast 23:917)
    * Valeur exportée telle quelle (flou 20.64px, cf. Q11).
    * ------------------------------------------------------------------- */
   --shadow-overlay: 0 8px 20.64px -4px rgba(3, 15, 36, 0.14); /* Elevation · Toast (23:917) */
+
+  /* ---------------------------------------------------------------------
+   * Alias sémantiques (UIT-19) — aucune nouvelle variable Figma : ils pointent
+   * sur les couleurs ci-dessus.
+   * ------------------------------------------------------------------- */
+  --color-danger: var(--color-status-rejected-fg); /* status/rejected-fg · champ en erreur 9:501, valeurs négatives 9:540, soldes faibles 10:545 */
+  --color-chart-late: var(--color-status-pending-fg); /* status/pending-fg · barre « en retard » 25:982 */
+  --opacity-disabled: 0.45; /* Button/primary (disabled) 9:524 · opacité 0.45 */
+  --color-scrim: color-mix(in srgb, var(--color-text-primary) 45%, transparent); /* Scrim 26:1270 · text/primary à 45 % = rgb(2 16 36 / 0.45) */
 }
