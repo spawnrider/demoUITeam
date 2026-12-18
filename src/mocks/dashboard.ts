@@ -6,6 +6,7 @@ import type { TodayCardProps } from '../components/TodayCard/TodayCard.tsx'
 import type { LeaveBalance } from '../components/LeaveBalanceCard/LeaveBalanceCard.tsx'
 import type { LeaveRequest } from '../components/MyRequestsCard/MyRequestsCard.tsx'
 import type { DashboardUser, EmployeeDashboardData } from '../screens/EmployeeDashboard/EmployeeDashboard.tsx'
+import { employeeNotifications } from './notifications.ts'
 
 /** Utilisateur connecté (sidebar 0:726, top bar 24:799, en-tête 24:804). */
 export const user: DashboardUser = {
@@ -68,6 +69,7 @@ export const employeeDashboard: EmployeeDashboardData = {
   greeting: 'Good morning',
   dateLabel: 'Monday, 14 December',
   hasUnreadNotifications: true,
+  notifications: employeeNotifications,
   quickActions,
   today,
   leaveBalances,

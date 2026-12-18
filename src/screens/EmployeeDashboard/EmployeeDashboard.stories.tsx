@@ -40,7 +40,13 @@ export const Default: Story = {}
 
 /** Sans notification non lue : la cloche n'a pas de point. */
 export const NoUnreadNotifications: Story = {
-  args: { data: { ...employeeDashboard, hasUnreadNotifications: false } },
+  args: {
+    data: {
+      ...employeeDashboard,
+      hasUnreadNotifications: false,
+      notifications: employeeDashboard.notifications?.map((notification) => ({ ...notification, unread: false })),
+    },
+  },
 }
 
 /** À préciser (Q9) : listes vides, les cartes n'affichent que leur en-tête. Non dessiné. */

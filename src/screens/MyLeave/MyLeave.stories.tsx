@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { fn } from 'storybook/test'
+import { fn, userEvent, within } from 'storybook/test'
 import { MyLeave } from './MyLeave.tsx'
 import { leaveSubmittedToast, myLeave, myLeaveEmpty } from '../../mocks/myLeave.ts'
 
@@ -64,5 +64,16 @@ export const SubmittedToast: Story = {
         }}
       />
     )
+  },
+}
+
+/**
+ * Notifications ouvertes depuis la cloche (26:1112) : tiroir sur l'écran, 6 notifications dont 2 non
+ * lues. Fermeture par ×, voile ou Échap ; « Mark all as read » retire les fonds, les points et le
+ * point de la cloche (Q9).
+ */
+export const NotificationsOpen: Story = {
+  play: async ({ canvasElement }) => {
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Notifications, unread' }))
   },
 }

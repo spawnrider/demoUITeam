@@ -9,6 +9,7 @@ import { QuickActionsBar, type QuickActionItem } from '../../components/QuickAct
 import { Sidebar } from '../../components/Sidebar/Sidebar.tsx'
 import { employeeFooterItems, employeeNavItems } from '../../components/Sidebar/employeeNav.ts'
 import { TodayCard, type TodayCardProps } from '../../components/TodayCard/TodayCard.tsx'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { TopBar } from '../../components/TopBar/TopBar.tsx'
 import { WhoIsOutCard, type WhoIsOutPerson } from '../../components/WhoIsOutCard/WhoIsOutCard.tsx'
 import styles from './EmployeeDashboard.module.css'
@@ -34,6 +35,8 @@ export interface EmployeeDashboardData {
   /** Date du jour déjà formatée (« Monday, 14 December »). */
   dateLabel: string
   hasUnreadNotifications: boolean
+  /** Notifications ouvertes depuis la cloche (26:1112, Q2) ; le point non lu en découle alors. */
+  notifications?: NotificationData[]
   quickActions: QuickActionItem[]
   today: Omit<TodayCardProps, 'onCheckOut' | 'className'>
   leaveBalances: LeaveBalance[]
@@ -87,6 +90,7 @@ export function EmployeeDashboard({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

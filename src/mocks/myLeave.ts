@@ -3,6 +3,7 @@ import type { LeaveApplication, LeaveBalanceSummary, MyLeaveData } from '../scre
 import type { UpcomingEvent } from '../components/UpcomingCard/UpcomingCard.tsx'
 import type { ToastItem } from '../components/Toast/ToastRegion.tsx'
 import { user } from './dashboard.ts'
+import { employeeNotifications } from './notifications.ts'
 
 /** Soldes 4:62 : 3 quotas et le congé sans solde (4:87, sans barre). */
 export const leaveBalances: LeaveBalanceSummary[] = [
@@ -41,6 +42,7 @@ export const upcomingEvents: UpcomingEvent[] = [
 export const myLeave: MyLeaveData = {
   user,
   hasUnreadNotifications: true,
+  notifications: employeeNotifications,
   balances: leaveBalances,
   applications: leaveApplications,
   upcoming: upcomingEvents,

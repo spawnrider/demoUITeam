@@ -14,6 +14,7 @@ import { StatCard } from '../../components/StatCard/StatCard.tsx'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge.tsx'
 import { leaveStatuses, statusLabels, type LeaveStatus } from '../../components/StatusBadge/statuses.ts'
 import { ToastRegion, type ToastItem } from '../../components/Toast/ToastRegion.tsx'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { TopBar } from '../../components/TopBar/TopBar.tsx'
 import { UpcomingCard, type UpcomingEvent } from '../../components/UpcomingCard/UpcomingCard.tsx'
 import type { DashboardUser } from '../EmployeeDashboard/EmployeeDashboard.tsx'
@@ -40,6 +41,8 @@ export interface LeaveApplication {
 export interface MyLeaveData {
   user: DashboardUser
   hasUnreadNotifications: boolean
+  /** Notifications ouvertes depuis la cloche (26:1112, Q2) ; le point non lu en découle alors. */
+  notifications?: NotificationData[]
   balances: LeaveBalanceSummary[]
   applications: LeaveApplication[]
   upcoming: UpcomingEvent[]
@@ -172,6 +175,7 @@ export function MyLeave({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

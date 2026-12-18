@@ -95,4 +95,28 @@ describe('MyLeave', () => {
     })
     expect(onDismissToast).toHaveBeenCalledTimes(2)
   })
+
+  it('ouvre les notifications depuis la cloche ; « Mark all as read » efface le point (26:1112, Q9)', () => {
+    render(<MyLeave data={myLeave} />)
+    const bell = screen.getByRole('button', { name: 'Notifications, unread' })
+    // jsdom ne déplace pas le focus au clic : on reproduit celui du navigateur.
+    bell.focus()
+    fireEvent.click(bell)
+
+    const dialog = screen.getByRole('dialog', { name: 'Notifications' })
+    expect(within(dialog).getAllByRole('listitem')).toHaveLength(6)
+    expect(within(dialog).getByRole('tab', { name: /Unread/ })).toHaveTextContent('2')
+
+    fireEvent.click(within(dialog).getByRole('tab', { name: /Unread/ }))
+    expect(within(screen.getByRole('tabpanel')).getAllByRole('listitem')).toHaveLength(2)
+
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Mark all as read' }))
+    expect(within(dialog).getByRole('tab', { name: /Unread/ })).toHaveTextContent(/^Unread$/)
+
+    fireEvent.keyDown(dialog, { key: 'Escape' })
+    expect(screen.queryByRole('dialog')).toBeNull()
+    const readBell = screen.getByRole('button', { name: 'Notifications' })
+    expect(readBell).toHaveAttribute('data-unread', 'false')
+    expect(readBell).toHaveFocus()
+  })
 })

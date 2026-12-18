@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import { TopBar } from './TopBar.tsx'
+import { employeeNotifications } from '../../mocks/notifications.ts'
 import styles from '../stories.module.css'
 
 const meta = {
@@ -25,7 +26,7 @@ const meta = {
       description: {
         component:
           'Barre supérieure (24:786) partagée par 16 écrans : recherche (24:787), rôle (24:793), cloche (24:795) et utilisateur (24:799). ' +
-          'La recherche appelle `onSearch` à la validation (cible à décider, Q6) ; la cloche appelle `onOpenNotifications` (écran 26:1112, hors périmètre).',
+          'La recherche appelle `onSearch` à la validation (cible à décider, Q6) ; avec `notifications`, la cloche ouvre `NotificationsPanel` (26:1112) et le point suit l’état lu / non lu (Q9) ; sinon elle appelle seulement `onOpenNotifications`.',
       },
     },
   },
@@ -46,4 +47,9 @@ export const SearchFocus: Story = {
 export const NotificationsFocus: Story = {
   play: ({ canvasElement }) => canvasElement.querySelector('button')?.focus(),
   parameters: { docs: { description: { story: 'Anneau de focus global (brand-600) sur la cloche (Q5).' } } },
+}
+
+/** Cloche reliée au panneau (26:1112) : clic pour l'ouvrir, « Mark all as read » efface le point. */
+export const WithNotifications: Story = {
+  args: { notifications: employeeNotifications },
 }
