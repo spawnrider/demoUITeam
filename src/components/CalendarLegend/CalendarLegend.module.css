@@ -1,0 +1,29 @@
+/* Legend 10:383 : rangée centrée, écart 16 ; Legend item 10:384 : point + libellé, écart 6.
+ * Textes 13 · 400 text/secondary (interligne auto, 16 px). */
+.legend,
+.items {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.legend {
+  font: var(--font-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.note {
+  margin: 0;
+}

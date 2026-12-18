@@ -1,0 +1,106 @@
+/* Month grid 10:422 : fond bg/surface, contour 1 px border/default, rayon 12. */
+.grid {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+/* Weekdays 10:423 et Week 10:438 : 7 colonnes de même largeur. */
+.weekdays,
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+/* Week 10:438 : les traits verticaux sont une gouttière de 1 px sur fond border/default, comme dans
+ * Figma où chaque jour (sauf le premier) porte un contour gauche : les 7 jours ont ainsi la même
+ * largeur utile. Contour haut sur toute la semaine. */
+.week {
+  column-gap: 1px;
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-border-default);
+}
+
+/* Weekday 10:424 : fond bg/app, padding 10/12, 12 · 500 text/secondary. */
+.weekdays {
+  background: var(--color-bg-app);
+}
+
+.weekday {
+  padding: var(--space-2-5) var(--space-3);
+  font: var(--font-caption-medium);
+  color: var(--color-text-secondary);
+}
+
+/* Day 10:439 : padding 8, colonne d'écart 4, 103 px de haut + le contour haut de la semaine
+ * (104 px dans Figma ; hauteur hors grille, locale). */
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  height: 103px;
+  padding: var(--space-2);
+  overflow: hidden;
+  background: var(--color-bg-surface);
+}
+
+/* Week-ends et jours hors du mois (Q8). */
+.day[data-muted] {
+  background: var(--color-bg-app);
+}
+
+/* Le focus vient de l'anneau global (global.css), dessiné à l'intérieur pour ne pas être rogné. */
+.day:focus-visible {
+  outline-offset: -2px;
+}
+
+.day > :not(.today, .dayNumber, .more) {
+  align-self: stretch;
+}
+
+/* Numéro du jour 10:440 : 12 · 500, text/primary ; text/secondary hors du mois. */
+.dayNumber {
+  font: var(--font-caption-medium);
+  color: var(--color-text-primary);
+}
+
+.day[data-outside] .dayNumber {
+  color: var(--color-text-secondary);
+}
+
+/* Today 10:476 : pastille 24 brand/600, numéro 12 · 600 text/inverse. */
+.today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-brand-600);
+  color: var(--color-text-inverse);
+  font: var(--font-caption-semibold);
+}
+
+/* « +1 more » 10:482 : 11 · 500 text/secondary. */
+.more {
+  font: var(--font-micro-medium);
+  color: var(--color-text-secondary);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
