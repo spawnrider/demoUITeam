@@ -1,0 +1,33 @@
+/* Empty state (9:266) : colonne centrée, écart 12, padding 48/24. */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-12) var(--space-6);
+  text-align: center;
+}
+
+/* Pastille 56 × 56 (sans token), brand/50, icône 24 brand/600. */
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-50);
+  color: var(--color-brand-600);
+}
+
+.title {
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+}
+
+/* Texte de 320 px de large au plus (sans token), comme le bloc « Copy » de 9:266. */
+.description {
+  max-width: 320px;
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+}

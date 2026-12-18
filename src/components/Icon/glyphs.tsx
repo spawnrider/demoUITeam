@@ -145,6 +145,13 @@ export const glyphs = {
   'chevron-left': <path d="m15 18-6-6 6-6" />,
   // icon/right 10:409
   'chevron-right': <path d="m9 18 6-6-6-6" />,
+  // icon/cal 9:268 (état vide, 24) : calendrier sans coche
+  'calendar-empty': (
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  ),
 } satisfies Record<string, ReactElement>
 
 export type IconName = keyof typeof glyphs

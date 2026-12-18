@@ -261,3 +261,43 @@
 .reviewWidth {
   width: 350px;
 }
+
+/* --- Retours utilisateur (UIT-24) --- */
+
+/* Largeurs des alertes dans leur contexte : formulaire 5:103 (702), résumé 5:152 (310),
+ * panneau de revue 6:543 (350), carte « Hours this week » 25:965 (298). */
+.alertForm {
+  width: 702px;
+}
+
+.alertSummary {
+  width: 310px;
+}
+
+.alertPanel {
+  width: 350px;
+}
+
+.alertCard {
+  width: 298px;
+}
+
+/* Carte « My applications » vide (9:263) : 750 px, l'état vide suit l'en-tête (bordure haute). */
+.emptyCard {
+  width: 750px;
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
+
+/* Toast seul, hors de sa zone fixe. */
+.toastSlot {
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Zone d'écran pour la démonstration de ToastRegion (fond bg/app). */
+.toastScreen {
+  min-height: 320px;
+  padding: var(--space-6);
+  background: var(--color-bg-app);
+}
