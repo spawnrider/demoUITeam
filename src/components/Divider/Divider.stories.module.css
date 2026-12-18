@@ -1,0 +1,9 @@
+/* Largeur du formulaire de congé (5:103) : trait 5:146 de 702 px. */
+.form {
+  width: 702px;
+}
+
+/* Largeur du formulaire de connexion (24:698) : 400 px. */
+.signIn {
+  width: 400px;
+}
