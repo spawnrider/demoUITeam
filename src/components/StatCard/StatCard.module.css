@@ -1,0 +1,106 @@
+/* Carte de chiffre clé (4:63) : fond surface, bordure 1 px default, rayon 12, padding 20, colonne, écart 12.
+ * Fluide en largeur ; s'étire en hauteur dans une rangée (4:62 : 157 px avec ou sans barre). */
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+/* Libellé 4:64 : 14 · 500 text-secondary, interligne auto (17). */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--font-body-medium);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* Value 4:65 : valeur et unité alignées en bas, écart 6. */
+.value {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1-5);
+}
+
+/* 4:66 : 32 · 600 text-primary, interligne auto (39). */
+.number {
+  font: var(--font-display);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+/* 4:67 : 14 · 400 text-secondary, interligne auto (17). */
+.unit {
+  font: var(--font-body);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* La barre (4:68) s'étire sur la largeur de contenu. */
+.bar {
+  align-self: stretch;
+}
+
+/* 4:70 : 12 · 400 text-secondary, interligne auto (15). */
+.caption {
+  font: var(--font-caption);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* Statistique 25:820 : écart 8, interlignes fixes des tokens (20 / 40 / 16). */
+.card[data-kind='stat'] {
+  gap: var(--space-2);
+}
+
+.card[data-kind='stat'] .label {
+  font: var(--font-body-medium);
+}
+
+.card[data-kind='stat'] .number {
+  font: var(--font-display);
+}
+
+.card[data-kind='stat'] .caption {
+  font: var(--font-caption);
+}
+
+/* Compacte, carte de solde mobile 17:497 : padding 14, écart 6 ; libellé 12 · 500, valeur 24 · 600,
+ * unité 12 (écart 4), barre de 6 px (rayon 3), interlignes auto. */
+.card[data-size='compact'] {
+  gap: var(--space-1-5);
+  padding: var(--space-3-5);
+}
+
+.card[data-size='compact'] .label {
+  font: var(--font-caption-medium);
+  line-height: normal;
+}
+
+.card[data-size='compact'] .value {
+  gap: var(--space-1);
+}
+
+.card[data-size='compact'] .number {
+  font: var(--font-heading);
+  line-height: normal;
+}
+
+.card[data-size='compact'] .unit {
+  font: var(--font-caption);
+  line-height: normal;
+}
+
+/* Barre de 6 px du mobile (17:502) : hauteur et rayon locaux, la ProgressBar n'a que 4 et 8 (É4). */
+.card[data-size='compact'] .bar,
+.card[data-size='compact'] .bar > * {
+  height: var(--space-1-5);
+  border-radius: calc(var(--space-1-5) / 2);
+}

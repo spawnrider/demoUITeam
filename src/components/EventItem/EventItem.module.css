@@ -1,0 +1,30 @@
+/* Item 4:180 : padding 14/20, écart 12, bordure haute default, pavé date puis texte centrés. */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3-5) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Text 4:184 : colonne, écart 2. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+/* 4:185 : 14 · 500 text-primary, interligne auto (17). */
+.title {
+  font: var(--font-body-medium);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+/* 4:186 : 12 · 400 text-secondary, interligne auto (15). */
+.subtitle {
+  font: var(--font-caption);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
