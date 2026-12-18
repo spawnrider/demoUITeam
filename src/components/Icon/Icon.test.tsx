@@ -4,7 +4,7 @@ import { Icon } from './Icon.tsx'
 import { iconNames } from './glyphs.tsx'
 
 describe('Icon', () => {
-  it('expose les 26 glyphes de la maquette', () => {
+  it('expose les 27 glyphes de la maquette', () => {
     expect(iconNames).toEqual([
       'grid',
       'calendar',
@@ -32,6 +32,7 @@ describe('Icon', () => {
       'eye',
       'chevron-left',
       'chevron-right',
+      'calendar-empty',
     ])
   })
 
@@ -44,7 +45,7 @@ describe('Icon', () => {
     expect(svg?.children.length).toBeGreaterThan(0)
   })
 
-  it.each([12, 14, 16, 18, 20] as const)('rend la taille %i px sur une grille 24', (size) => {
+  it.each([12, 14, 16, 18, 20, 24] as const)('rend la taille %i px sur une grille 24', (size) => {
     const { container } = render(<Icon name="plus" size={size} />)
     const svg = container.querySelector('svg')
     expect(svg).toHaveAttribute('width', String(size))
