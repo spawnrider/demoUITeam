@@ -1,0 +1,60 @@
+/* Row 5:154 : libellé à gauche, valeur à droite, centrés verticalement. */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* 5:155 : 14 · 400 text-secondary, interligne auto (17). */
+.label {
+  font: var(--font-body);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* 5:156 : 14 · 500 text-primary, interligne auto (17). */
+.value {
+  font: var(--font-body-medium);
+  line-height: normal;
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+/* Emphase 5:166 : 14 · 600 brand/600. */
+.row[data-tone='strong'] .value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-600);
+}
+
+/* Négatif 9:540 : 14 · 600 status/rejected-fg. */
+.row[data-tone='danger'] .value {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-danger);
+}
+
+/* Inverse 25:1116 : alignement en haut ; libellé 13 · 400 brand/50 (interligne auto, 16),
+ * valeur 13 · 500 / 18 blanche. */
+.row[data-tone='inverse'] {
+  align-items: flex-start;
+}
+
+.row[data-tone='inverse'] .label {
+  font: var(--font-body-sm);
+  color: var(--color-brand-50);
+}
+
+.row[data-tone='inverse'] .value {
+  font: var(--font-label);
+  color: var(--color-text-inverse);
+}
+
+/* Bulletin 25:1084 : libellé 14 · 400 et valeur 14 · 500 primaires, interligne 20. */
+.row[data-tone='primary'] .label {
+  font: var(--font-body);
+  color: var(--color-text-primary);
+}
+
+.row[data-tone='primary'] .value {
+  font: var(--font-body-medium);
+}

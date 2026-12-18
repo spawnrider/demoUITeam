@@ -1,0 +1,96 @@
+/* Notification 26:1307 : bordure basse default ; non lue (26:1288) sur fond brand/50. */
+.item {
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.item[data-unread] {
+  background: var(--color-brand-50);
+}
+
+/* Ligne : padding 16/24, écart 12, éléments alignés en haut. */
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+}
+
+/* Variante activable : bouton sans style propre ; focus = anneau global, rentré pour rester visible
+ * dans le tiroir (Q8 : aucun survol inventé). */
+.button {
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Icon 26:1289 : disque 36, icône 16 couleur du ton sur le fond clair du ton. */
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Dimension de composant, sans token dédié (comme l'Avatar 36). */
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: var(--notification-bg);
+  color: var(--notification-fg);
+}
+
+/* Non lue : pastille sur bg/surface (26:1289, 26:1298). */
+.item[data-unread] .icon {
+  background: var(--color-bg-surface);
+}
+
+.item[data-tone='success'] {
+  --notification-bg: var(--color-status-approved-bg);
+  --notification-fg: var(--color-status-approved-fg);
+}
+
+.item[data-tone='brand'] {
+  --notification-bg: var(--color-brand-50);
+  --notification-fg: var(--color-brand-600);
+}
+
+.item[data-tone='neutral'] {
+  --notification-bg: var(--color-status-cancelled-bg);
+  --notification-fg: var(--color-status-cancelled-fg);
+}
+
+.item[data-tone='danger'] {
+  --notification-bg: var(--color-status-rejected-bg);
+  --notification-fg: var(--color-status-rejected-fg);
+}
+
+/* Text 26:1292 : colonne fluide, écart 3 — valeur locale hors grille (Q12). */
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+/* 26:1293 : 14 · 600 / 20 text-primary. */
+.title {
+  font: var(--font-body-semibold);
+  color: var(--color-text-primary);
+}
+
+/* 26:1294 : 13 · 400 text-secondary, interligne auto (16). */
+.body {
+  font: var(--font-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 26:1295 : 12 · 400 / 16 text-secondary. */
+.time {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
