@@ -1,0 +1,37 @@
+/* Control 5:136 : padding 10/12, contour border/strong, rayon 8, fond surface, Body / 14. */
+.textarea {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: var(--space-2-5) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  resize: none;
+}
+
+.textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Hauteurs des nœuds (contour compris) : aucun token ne correspond. */
+.md {
+  height: 88px;
+}
+
+.sm {
+  height: 72px;
+}
+
+/* Erreur (non dessinée pour la zone de texte, Q6) : style du champ de date en erreur 9:501. */
+.textarea[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 0 0.5px var(--color-danger);
+}
+
+.textarea:disabled {
+  opacity: var(--opacity-disabled);
+}

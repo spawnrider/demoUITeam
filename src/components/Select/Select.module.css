@@ -1,0 +1,78 @@
+/* Le select natif et le chevron partagent la même cellule de grille : le chevron se place dans
+ * le padding de fin du select et laisse passer les clics. */
+.root {
+  display: inline-grid;
+  align-items: center;
+  min-width: 0;
+}
+
+.select,
+.chevron {
+  grid-area: 1 / 1;
+}
+
+/* Filtres 4:97, 6:407, 25:806 : padding horizontal 12, écart 6 avant le chevron de 14, contour
+ * border/strong compté dans la hauteur, rayon 8, Label / 13 Medium. */
+.select {
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--space-3) calc(var(--space-3) + var(--space-1-5) + var(--space-3-5));
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  appearance: none;
+  cursor: pointer;
+}
+
+.chevron {
+  justify-self: end;
+  margin-inline-end: var(--space-3);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+/* sm 4:97 : padding 6/12, sans fond (posé sur une carte). */
+.sm .select {
+  padding-block: var(--space-1-5);
+  background: transparent;
+}
+
+/* md 6:407 : padding 8/12, fond surface. */
+.md .select {
+  padding-block: var(--space-2);
+}
+
+/* lg 25:806 : padding 9/12, fond surface (38 px, à côté d'un bouton secondaire). */
+.lg .select {
+  padding-block: calc(var(--space-2) + 1px);
+}
+
+/* field 5:107 : pleine largeur, padding 10/12, Body / 14, chevron de 16 (sans écart dessiné :
+ * le libellé est aligné à gauche, le chevron à droite). */
+.field {
+  display: grid;
+  width: 100%;
+}
+
+.field .select {
+  padding-block: var(--space-2-5);
+  padding-inline-end: calc(var(--space-3) + var(--space-2) + var(--space-4));
+  font: var(--font-body);
+}
+
+/* Erreur (9:501) : contour 1.5 px danger : 1 px de bordure + 0.5 px d'ombre interne, car Chromium arrondit les bordures au pixel. */
+.select[aria-invalid='true'] {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 0 0.5px var(--color-danger);
+}
+
+/* Désactivé (non dessiné) : même opacité que Button/primary (disabled) 9:524. */
+.root:has(.select:disabled) {
+  opacity: var(--opacity-disabled);
+}
+
+.select:disabled {
+  cursor: default;
+}

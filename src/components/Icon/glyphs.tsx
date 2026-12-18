@@ -22,6 +22,13 @@ export const glyphs = {
   ),
   // icon/cal 0:701
   calendar: calendarCheck,
+  // icon/cal 5:115 (16) : calendrier sans coche des champs de date (UIT-23)
+  'calendar-blank': (
+    <>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </>
+  ),
   // icon/clock 0:706 (20) · 24:822 (18)
   clock: (
     <>

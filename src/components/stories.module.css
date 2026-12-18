@@ -239,3 +239,25 @@
   border: 1px solid;
   border-radius: var(--radius-full);
 }
+
+/* --- Contrôles de formulaire (UIT-23) --- */
+
+/* Champs pleine largeur du formulaire de demande (5:105, 5:136, 5:138) : 702 px. */
+.formWidth {
+  width: 702px;
+}
+
+/* Demi-colonne des dates (5:114, 9:501) : 343 px. */
+.halfFormWidth {
+  width: 343px;
+}
+
+/* Champs de connexion (24:704, 24:711) : 400 px. */
+.signInWidth {
+  width: 400px;
+}
+
+/* Commentaire du panneau de revue (6:579) : 350 px. */
+.reviewWidth {
+  width: 350px;
+}

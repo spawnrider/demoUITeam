@@ -1,0 +1,65 @@
+/* Attachment 5:138 : padding 14/16, écart 10, contour 1 px pointillé border/strong, rayon 8,
+ * sans fond, largeur fluide (702 px dans le formulaire 5:103). */
+.zone {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  padding: var(--space-3-5) var(--space-4);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Compacte 17:623 : padding 12/14, titre seul. */
+.compact {
+  padding: var(--space-3) var(--space-3-5);
+}
+
+/* Le champ natif reste dans l'arbre d'accessibilité et reçoit le focus ; il est masqué visuellement. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Q5 : anneau de focus global reporté sur toute la zone. */
+.zone:has(.input:focus-visible) {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+.zone:has(.input:disabled) {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
+
+/* icon/clip 5:139 : 18 px, text/secondary. */
+.icon {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Texte : colonne, écart 2. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+/* Label / 13 Medium (23:845). */
+.label {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+/* Caption / 12 (23:854), text/secondary. */
+.hint {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

@@ -4,10 +4,11 @@ import { Icon } from './Icon.tsx'
 import { iconNames } from './glyphs.tsx'
 
 describe('Icon', () => {
-  it('expose les 26 glyphes de la maquette', () => {
+  it('expose les 27 glyphes de la maquette', () => {
     expect(iconNames).toEqual([
       'grid',
       'calendar',
+      'calendar-blank',
       'clock',
       'wallet',
       'file',
