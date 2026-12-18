@@ -1,0 +1,11 @@
+/* Skeleton 9:357 : fond progress/track, rayon 4. Pas d'animation : elle n'est pas dessinée (Q8). */
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  border-radius: var(--radius-xs);
+  background: var(--color-progress-track);
+}
+
+.skeleton[data-radius='full'] {
+  border-radius: var(--radius-full);
+}
