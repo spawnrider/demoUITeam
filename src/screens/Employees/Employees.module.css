@@ -1,0 +1,5 @@
+/* Lignes 26:952 : padding vertical 11 (cellule personne de 37 px, ligne de 60 px bordure comprise)
+ * au lieu des 12 du DataTable compact. Pas de token à 11 : même écart d'1 px que le Select lg. */
+.table.table td {
+  padding-block: calc(var(--space-3) - 1px);
+}
