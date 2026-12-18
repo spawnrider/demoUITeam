@@ -1,0 +1,62 @@
+/* Superposition plein écran : voile et tiroir, au-dessus de la page. */
+.root {
+  position: fixed;
+  inset: 0;
+}
+
+/* Scrim 26:1270 : text/primary à 45 %. */
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--color-scrim);
+}
+
+/* Notifications drawer 26:1271 : colonne pleine hauteur à droite, bg/surface, bordure gauche
+ * border/default, sans ombre. Largeur 440 : dimension de composant, sans token. */
+.panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: 440px;
+  max-width: 100%;
+  border-left: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
+
+/* Le focus est placé sur le tiroir lui-même à l'ouverture : pas d'anneau sur tout le panneau. */
+.panel:focus {
+  outline: none;
+}
+
+/* Drawer header 26:1272 : titre et fermeture aux extrémités, padding 20/24. */
+.header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-5) var(--space-6);
+}
+
+/* 26:1273 : 18 · 600 / 26 text-primary. */
+.title {
+  font: var(--font-title);
+  color: var(--color-text-primary);
+}
+
+/* Contenu : suit l'en-tête et défile seul s'il dépasse la hauteur ; le pied reste juste dessous. */
+.body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* Footer 26:1341 : contenu centré, padding 20. */
+.footer {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  padding: var(--space-5);
+}

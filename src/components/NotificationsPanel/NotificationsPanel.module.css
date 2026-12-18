@@ -1,0 +1,18 @@
+/* Liste des notifications : chaque NotificationItem porte sa bordure basse. */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Anneau de focus global rentré : le contenu du tiroir défile et rognerait l'anneau extérieur. */
+.panel:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Liste vide (non dessinée) : texte 13 text-secondary, aux marges des notifications (16/24). */
+.empty {
+  padding: var(--space-4) var(--space-6);
+  font: var(--font-body-sm);
+  color: var(--color-text-secondary);
+}
