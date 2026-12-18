@@ -17,6 +17,42 @@ describe('Button', () => {
     expect(button.className).toMatch(new RegExp(variant))
   })
 
+  it('est de taille md par défaut', () => {
+    render(<Button>Action</Button>)
+    expect(screen.getByRole('button')).toHaveAttribute('data-size', 'md')
+  })
+
+  it.each(['sm', 'lg'] as const)('applique la taille %s', (size) => {
+    render(<Button size={size}>Action</Button>)
+    const button = screen.getByRole('button')
+    expect(button).toHaveAttribute('data-size', size)
+    expect(button.className).toMatch(new RegExp(size))
+  })
+
+  it('réduit l’icône à 14 px en taille sm', () => {
+    render(
+      <Button size="sm" iconStart="check">
+        Approve
+      </Button>,
+    )
+    const svg = screen.getByRole('button', { name: 'Approve' }).firstElementChild
+    expect(svg).toHaveAttribute('data-icon', 'check')
+    expect(svg).toHaveAttribute('width', '14')
+  })
+
+  it('désactivé : n’appelle pas onClick', () => {
+    const onClick = vi.fn()
+    render(
+      <Button disabled onClick={onClick}>
+        Submit request
+      </Button>,
+    )
+    const button = screen.getByRole('button', { name: 'Submit request' })
+    expect(button).toBeDisabled()
+    fireEvent.click(button)
+    expect(onClick).not.toHaveBeenCalled()
+  })
+
   it('transmet le type submit', () => {
     render(<Button type="submit">Envoyer</Button>)
     expect(screen.getByRole('button')).toHaveAttribute('type', 'submit')

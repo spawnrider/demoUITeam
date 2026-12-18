@@ -11,6 +11,14 @@
   color: var(--color-text-secondary);
 }
 
+/* Barre d'outils des tableaux (26:926, 10:617) : contour border/strong, fond surface, padding 9/12.
+ * Le contour est compté dans la hauteur (40 px, comme les boutons et filtres voisins). */
+.toolbar {
+  padding-block: calc(var(--space-2-5) - 1px);
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-surface);
+}
+
 /* Q5 : même anneau que le focus global, porté par tout le champ plutôt que par la zone de saisie. */
 .field:focus-within {
   outline: 2px solid var(--color-brand-600);

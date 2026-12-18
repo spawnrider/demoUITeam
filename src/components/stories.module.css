@@ -9,6 +9,13 @@
   background: var(--color-bg-surface);
 }
 
+/* Fond du panneau de marque de la connexion (24:685), pour les éléments inverses. */
+.brandPanel {
+  display: flex;
+  padding: var(--space-6);
+  background: var(--color-brand-600);
+}
+
 /* Largeur de contenu de la carte Today (24:844) : 321 px, pour les atomes fluides. */
 .cardContent {
   width: 321px;
@@ -22,6 +29,20 @@
 /* Largeur du champ de recherche de la top bar (24:787). */
 .searchSlot {
   width: 320px;
+}
+
+/* Largeur de contenu de l'écran mobile (17:484) : 390 px moins 2 × 16 px de marge. */
+.mobileContent {
+  width: 358px;
+}
+
+/* Largeurs du champ de recherche des barres d'outils (26:926 : 300 px ; 10:617 : 280 px). */
+.toolbarSearchSlot {
+  width: 300px;
+}
+
+.toolbarSearchSlotNarrow {
+  width: 280px;
 }
 
 /* Largeur de la colonne Main (24:785) : 1440 px moins la sidebar de 240 px, pour les organismes. */
@@ -68,6 +89,51 @@
 /* Lignes de liste d'une carte à plat (24:903, 24:924) : 554 px. */
 .flushContent {
   width: 554px;
+}
+
+/* Carte spacieuse : formulaire de demande (5:103), 752 px. */
+.cardSpacious {
+  width: 752px;
+}
+
+/* Carte « Net pay » (25:1112) : 340 × 261, hauteur étirée par la rangée. */
+.cardNetPay {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: 261px;
+}
+
+.cardNetPay > * {
+  flex: 1;
+}
+
+/* Contenu factice de la carte inverse (25:1113 à 25:1125), hors périmètre de Card (O8). */
+.inverseLabel {
+  color: var(--color-brand-50);
+  font: var(--font-label);
+}
+
+.inverseAmount {
+  font: var(--font-display);
+}
+
+.inverseRows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-block-start: auto;
+}
+
+.inverseRows > div {
+  display: flex;
+  justify-content: space-between;
+  font: var(--font-label);
+}
+
+.inverseRows dt {
+  color: var(--color-brand-50);
+  font-weight: var(--font-weight-regular);
 }
 
 /* Pile verticale (soldes, actions). */

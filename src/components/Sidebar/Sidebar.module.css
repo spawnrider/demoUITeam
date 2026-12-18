@@ -11,33 +11,9 @@
   border-right: 1px solid var(--color-border-default);
 }
 
-/* Logo (0:686) : padding 8, écart 10. La marge reproduit l'espaceur 0:690
- * (12 px) et l'écart qui le suit (4 px). */
+/* Logo (0:686) : la marge reproduit l'espaceur 0:690 (12 px) et l'écart qui le suit (4 px). */
 .logo {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2-5);
-  padding: var(--space-2);
   margin-block-end: var(--space-4);
-}
-
-/* Repère : carré 32, brand-600, rayon 8, « C » 16 · 700 inverse. */
-.mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-8);
-  height: var(--space-8);
-  border-radius: var(--radius-sm);
-  background: var(--color-brand-600);
-  color: var(--color-text-inverse);
-  font: var(--font-subtitle);
-  font-weight: var(--font-weight-bold);
-}
-
-.brand {
-  color: var(--color-text-primary);
-  font: var(--font-title-bold);
 }
 
 /* Navigation : occupe la hauteur restante, l'espaceur flexible 0:720 pousse le pied en bas. */

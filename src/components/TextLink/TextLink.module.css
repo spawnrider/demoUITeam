@@ -12,3 +12,8 @@
   white-space: nowrap;
   cursor: pointer;
 }
+
+/* « View all » RH (6:179) : 13 · 600, boîte de 16 px (interligne auto). */
+.semibold {
+  font: var(--font-label-strong);
+}

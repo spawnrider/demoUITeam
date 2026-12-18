@@ -40,4 +40,20 @@ describe('ProgressBar', () => {
     render(<ProgressBar value={0} max={0} label="Progression" />)
     expect(fillOf(screen.getByRole('progressbar'))).toHaveStyle({ width: '0%' })
   })
+
+  it('est fluide (md) et de ton par défaut sans option', () => {
+    render(<ProgressBar value={4} max={12} label="Casual leave" />)
+    const bar = screen.getByRole('progressbar')
+    expect(bar).toHaveAttribute('data-size', 'md')
+    expect(bar).toHaveAttribute('data-tone', 'default')
+  })
+
+  it('applique la taille sm et le ton danger', () => {
+    render(<ProgressBar value={1} max={12} label="Casual leave" size="sm" tone="danger" />)
+    const bar = screen.getByRole('progressbar', { name: 'Casual leave' })
+    expect(bar).toHaveAttribute('data-size', 'sm')
+    expect(bar).toHaveAttribute('data-tone', 'danger')
+    expect(bar.className).toMatch(/sm/)
+    expect(bar.className).toMatch(/danger/)
+  })
 })
