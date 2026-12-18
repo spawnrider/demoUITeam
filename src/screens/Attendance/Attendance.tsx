@@ -86,11 +86,13 @@ export interface AttendanceProps {
   onUserClick?: MouseEventHandler<HTMLButtonElement>
 }
 
+// Largeurs des cellules du « Daily log » 25:845 (172 puis 102 px padding compris sur un tableau
+// de 770 à 1440 px), en proportions.
 const logColumns: DataTableColumn<AttendanceLogEntry>[] = [
-  { key: 'date', header: 'Date', width: 140, emphasis: 'primary', skeleton: { width: 90 } },
-  { key: 'checkIn', header: 'Check in', width: 90, skeleton: { width: 50 } },
-  { key: 'checkOut', header: 'Check out', width: 90, skeleton: { width: 50 } },
-  { key: 'hours', header: 'Hours', width: 90, skeleton: { width: 50 } },
+  { key: 'date', header: 'Date', width: '22.34%', emphasis: 'primary', skeleton: { width: 90 } },
+  { key: 'checkIn', header: 'Check in', width: '13.25%', skeleton: { width: 50 } },
+  { key: 'checkOut', header: 'Check out', width: '13.25%', skeleton: { width: 50 } },
+  { key: 'hours', header: 'Hours', width: '13.25%', skeleton: { width: 50 } },
   {
     key: 'status',
     header: 'Status',

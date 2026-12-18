@@ -1,8 +1,10 @@
-/* Conteneur : tableau puis pied (Pagination). Pas de fond ni de contour, la Card flush les porte. */
+/* Conteneur : tableau puis pied (Pagination). Pas de fond ni de contour, la Card flush les porte.
+ * Si les largeurs minimales dépassent la carte, le tableau défile au lieu d'être coupé. */
 .root {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  overflow-x: auto;
 }
 
 /* Colonnes à largeur fixe (cellules Figma), la dernière prend la place restante. */
@@ -10,6 +12,17 @@
   width: 100%;
   border-collapse: collapse;
   table-layout: fixed;
+}
+
+/* Colonnes relatives (pourcentages) : disposition automatique, pour que chaque colonne garde sa
+ * proportion sans descendre sous la largeur de son contenu (ni sous la `min-width` de `.cell`). */
+.table[data-layout='fluid'] {
+  table-layout: auto;
+}
+
+/* Sans retour à la ligne, la largeur du contenu est le minimum de la colonne : rien n'est coupé. */
+.table[data-layout='fluid'] td {
+  white-space: nowrap;
 }
 
 /* Cellules (4:103, 4:114) : écart 12 entre colonnes, padding 20 aux extrémités de la ligne.

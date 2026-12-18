@@ -46,6 +46,26 @@ describe('DataTable', () => {
     expect(screen.getByRole('columnheader', { name: 'Days' }).className).toMatch(/alignEnd/)
   })
 
+  it('passe en disposition fluide avec des largeurs relatives et une largeur minimale', () => {
+    render(
+      <DataTable
+        {...base}
+        columns={[
+          { key: 'name', header: 'Leave type', width: '60%', minWidth: 120 },
+          { key: 'days', header: 'Days' },
+        ]}
+      />,
+    )
+    expect(screen.getByRole('table')).toHaveAttribute('data-layout', 'fluid')
+    expect(screen.getByRole('columnheader', { name: 'Leave type' })).toHaveStyle({ width: '60%' })
+    expect(screen.getByRole('cell', { name: 'Casual leave' }).firstElementChild).toHaveStyle({ minWidth: '120px' })
+  })
+
+  it('garde la disposition fixe avec des largeurs en px', () => {
+    render(<DataTable {...base} />)
+    expect(screen.getByRole('table')).not.toHaveAttribute('data-layout')
+  })
+
   it('marque la ligne sélectionnée', () => {
     render(<DataTable {...base} selectedId="2" />)
     const [, first, second] = screen.getAllByRole('row')

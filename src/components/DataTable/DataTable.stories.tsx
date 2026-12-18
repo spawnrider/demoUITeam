@@ -8,6 +8,7 @@ import { Card } from '../Card/Card.tsx'
 import { CardHeader } from '../Card/CardHeader.tsx'
 import { Chip, type ChipTone } from '../Chip/Chip.tsx'
 import { EmptyState } from '../EmptyState/EmptyState.tsx'
+import { IconButton } from '../IconButton/IconButton.tsx'
 import { Pagination } from '../Pagination/Pagination.tsx'
 import { Select } from '../Select/Select.tsx'
 import { Skeleton } from '../Skeleton/Skeleton.tsx'
@@ -31,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Tableau générique des 8 tableaux de la maquette : colonnes typées (`width`, `align`, `emphasis`, `render`), ligne sélectionnée (6:447), lignes cliquables, chargement (9:381), état vide (9:263) et pied (Pagination 10:908). À placer dans une `Card variant="flush"`.',
+          'Tableau générique des 8 tableaux de la maquette : colonnes typées (`width` fixe en px ou relative en %, `minWidth`, `align`, `emphasis`, `render`), ligne sélectionnée (6:447), lignes cliquables, chargement (9:381), état vide (9:263) et pied (Pagination 10:908). À placer dans une `Card variant="flush"`.',
       },
     },
   },
@@ -380,6 +381,56 @@ export const WithPagination: Story = {
           footer={<Pagination from={1} to={8} total={62} unit="employees" onPrevious={fn()} onNext={fn()} />}
         />
       </Card>
+    </div>
+  ),
+}
+
+interface Payslip {
+  month: string
+  gross: string
+  deductions: string
+  net: string
+  paidOn: string
+}
+
+const payslips: Payslip[] = [
+  { month: 'October 2026', gross: '₹78,000', deductions: '₹15,600', net: '₹62,400', paidOn: '31 Oct 2026' },
+  { month: 'September 2026', gross: '₹78,000', deductions: '₹15,600', net: '₹62,400', paidOn: '30 Sep 2026' },
+  { month: 'August 2026', gross: '₹78,000', deductions: '₹16,100', net: '₹61,900', paidOn: '31 Aug 2026' },
+  { month: 'July 2026', gross: '₹78,000', deductions: '₹15,600', net: '₹62,400', paidOn: '31 Jul 2026' },
+]
+
+// Historique 25:1125 à 1440 px : 251 puis 201 px (padding compris) sur un tableau de 1134.
+const payslipColumns: DataTableColumn<Payslip>[] = [
+  { key: 'month', header: 'Month', width: '22.13%', minWidth: 120, emphasis: 'primary' },
+  { key: 'gross', header: 'Gross', width: '17.72%', minWidth: 64 },
+  { key: 'deductions', header: 'Deductions', width: '17.72%', minWidth: 64 },
+  { key: 'net', header: 'Net pay', width: '17.72%', minWidth: 64, emphasis: 'primary' },
+  { key: 'paidOn', header: 'Paid on', width: '17.72%', minWidth: 90 },
+  {
+    key: 'download',
+    header: 'Download',
+    align: 'end',
+    render: (row) => <IconButton icon="download" label={`Download ${row.month} payslip`} onClick={fn()} />,
+  },
+]
+
+/**
+ * Largeurs relatives (« History » de Payslips 25:1125) : la même définition de colonnes dans la
+ * carte de 1136 (écran à 1440 px) et de 976 (écran à 1280 px). Les colonnes gardent leurs
+ * proportions, sans descendre sous leur contenu ni sous `minWidth` : « Download » reste visible.
+ */
+export const RelativeWidths: Story = {
+  render: () => (
+    <div className={local.stack}>
+      {[local.width1136, local.width976].map((width, index) => (
+        <div key={width} className={width}>
+          <Card variant="flush" aria-labelledby={`table-relative-${index}`}>
+            <CardHeader title={index === 0 ? 'History · 1440 px' : 'History · 1280 px'} titleId={`table-relative-${index}`} />
+            <DataTable caption="Payslip history" columns={payslipColumns} rows={payslips} getRowId={(row) => row.month} />
+          </Card>
+        </div>
+      ))}
     </div>
   ),
 }

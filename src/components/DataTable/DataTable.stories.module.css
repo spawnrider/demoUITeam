@@ -16,6 +16,17 @@
   width: 1136px;
 }
 
+/* Carte « History » de Payslips à 1280 px (976) et pile des deux largeurs de la story. */
+.width976 {
+  width: 976px;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
 /* Cellule personne des tableaux RH (6:435, 26:953), en attendant PersonCell (UIT-26) :
  * avatar 32, écart 10, nom 14 · 500 et ligne secondaire 12. */
 .person {

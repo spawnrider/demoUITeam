@@ -89,19 +89,20 @@ export function Payslips({
   const netPay = sum(latest.earnings) - sum(latest.deductions)
 
   // Largeurs des colonnes de l'historique 25:1125 : cellules Figma (160, puis 130) élargies de
-  // l'espace que la ligne répartit entre elles à 1440 px (justify-between).
+  // l'espace que la ligne répartit entre elles à 1440 px (justify-between), soit 251 et 201 px
+  // sur un tableau de 1134, en proportions pour tenir dans la carte dès 1280 px.
   const columns: DataTableColumn<PayslipSummary>[] = [
-    { key: 'month', header: 'Month', width: 219, emphasis: 'primary', render: (slip) => formatPeriod(slip.period) },
-    { key: 'gross', header: 'Gross', width: 189, render: (slip) => formatInr(slip.gross) },
-    { key: 'deductions', header: 'Deductions', width: 189, render: (slip) => formatInr(slip.deductions) },
+    { key: 'month', header: 'Month', width: '22.13%', emphasis: 'primary', render: (slip) => formatPeriod(slip.period) },
+    { key: 'gross', header: 'Gross', width: '17.72%', render: (slip) => formatInr(slip.gross) },
+    { key: 'deductions', header: 'Deductions', width: '17.72%', render: (slip) => formatInr(slip.deductions) },
     {
       key: 'net',
       header: 'Net pay',
-      width: 189,
+      width: '17.72%',
       emphasis: 'primary',
       render: (slip) => formatInr(slip.gross - slip.deductions),
     },
-    { key: 'paidOn', header: 'Paid on', width: 189, render: (slip) => formatPayDate(slip.paidOn) },
+    { key: 'paidOn', header: 'Paid on', width: '17.72%', render: (slip) => formatPayDate(slip.paidOn) },
     {
       key: 'download',
       header: 'Download',
