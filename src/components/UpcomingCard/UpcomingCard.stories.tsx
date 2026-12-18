@@ -41,10 +41,11 @@ export const Loading: Story = {
   args: { loading: true },
 }
 
-/** Pied avec bouton secondaire pleine largeur (10:1067), réutilisé par Leave policy (S20). */
+/** Jours fériés 10:1067 : lignes compactes et pied avec bouton secondaire pleine largeur (Leave policy, S20). */
 export const WithFooter: Story = {
   args: {
     title: 'Company holidays 2026',
+    size: 'sm',
     footer: (
       <Button variant="secondary" iconStart="plus" fullWidth onClick={fn()}>
         Add holiday

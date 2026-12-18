@@ -1,0 +1,9 @@
+/* Columns 10:996 : tableau des types (fluide) et « Company holidays » (10:1067) de 360 px, écart 24,
+ * hauteurs naturelles. La largeur de 360 px n'a pas de token : valeur locale, comme My Leave.
+ * `:not([hidden])` : l'attribut `hidden` du panneau inactif doit l'emporter sur la grille. */
+.columns:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: var(--space-6);
+}
