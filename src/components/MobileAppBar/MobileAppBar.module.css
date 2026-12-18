@@ -1,0 +1,51 @@
+/* App bar (17:485, 17:584) : hauteur 56, padding horizontal 16, écart 12, fond bg/surface,
+ * bordure basse border/default. Hauteur 56 sans token (à arbitrer, Q11). */
+.bar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: 56px;
+  padding-inline: var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
+
+/* Left (17:486, 17:585) : retour éventuel puis titre, écart 8. */
+.left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* icon/left (17:586) : chevron 22 text/primary, sans fond.
+ * Q5 : focus = anneau global (global.css) ; aucun style hover inventé. */
+.back {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-primary);
+}
+
+/* 18 · 600 text/primary (17:487, 17:588). */
+.title {
+  overflow: hidden;
+  font: var(--font-title);
+  color: var(--color-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Right (17:488) : cloche et avatar, écart 12. */
+.right {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Avatar (17:492) : initiales en 11 · 600 sur mobile, contre 12 · 600 sur desktop (24:801). */
+.right .avatar {
+  font: var(--font-micro-semibold);
+}

@@ -22,7 +22,7 @@ const meta = {
   args: { name: 'grid', size: 20 },
   argTypes: {
     name: { control: 'select', options: iconNames },
-    size: { control: 'select', options: [12, 14, 16, 18, 20, 24] satisfies IconSize[] },
+    size: { control: 'select', options: [12, 14, 16, 18, 20, 22, 24] satisfies IconSize[] },
     title: { control: 'text' },
   },
   parameters: {

@@ -399,3 +399,20 @@
   font: var(--font-body);
   color: var(--color-text-secondary);
 }
+
+/* --- Coque mobile (UIT-41) --- */
+
+/* Largeur de l'écran mobile (17:484) : 390 px, pour les barres du haut et du bas. */
+.mobileWidth {
+  width: 390px;
+}
+
+/* Écran mobile complet (17:484) : 390 × 844, la coque occupe toute la hauteur. */
+.mobileFrame {
+  width: 390px;
+  height: 844px;
+}
+
+.mobileFrame > * {
+  height: 100%;
+}
