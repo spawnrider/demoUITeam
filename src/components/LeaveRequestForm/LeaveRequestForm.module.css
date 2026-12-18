@@ -17,8 +17,8 @@
   gap: var(--space-4);
 }
 
-/* La case « Half day » 5:127 épouse son contenu. */
-.form > label {
+/* La case « Half day » 5:127 épouse son contenu ; la zone de dépôt compacte (mobile) reste étirée. */
+.form > label:not([data-compact]) {
   align-self: flex-start;
 }
 
@@ -51,4 +51,14 @@
   display: flex;
   justify-content: flex-end;
   gap: var(--space-3);
+}
+
+/* Mobile 17:589 : dates en deux colonnes égales, écart 12 (Dates 17:596). */
+.form[data-layout='mobile'] .dates {
+  gap: var(--space-3);
+}
+
+/* Contrôles mobiles 17:590, 17:596 : padding 11/12 (41 px de haut), un pixel de plus que sur desktop (5:107, 5:114). */
+.form[data-layout='mobile'] :is(select, input[type='date']) {
+  padding-block: calc(var(--space-2-5) + 1px);
 }

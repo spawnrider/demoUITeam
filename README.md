@@ -91,6 +91,8 @@ const meta = {
 } satisfies Meta<typeof EmployeeDashboard>
 ```
 
+  Les écrans mobiles (`Écrans/MobileMyLeave`, `Écrans/MobileApplyForLeave`) utilisent `globals: { viewport: { value: 'mobile' } }` (390 × 844).
+
 ## Design tokens
 
 `src/styles/tokens.css` contient tous les tokens, chacun avec sa correspondance Figma en commentaire :

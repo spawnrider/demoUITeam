@@ -98,6 +98,12 @@
   line-height: normal;
 }
 
+/* Légende 11 · 400 du mobile (« No limit » 17:524). */
+.card[data-size='compact'] .caption {
+  font: var(--font-micro);
+  line-height: normal;
+}
+
 /* Barre de 6 px du mobile (17:502) : hauteur et rayon locaux, la ProgressBar n'a que 4 et 8 (É4). */
 .card[data-size='compact'] .bar,
 .card[data-size='compact'] .bar > * {

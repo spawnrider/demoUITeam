@@ -1,0 +1,37 @@
+/* Balances 17:495 : 2 colonnes égales (173 px sur 358), écart 12 ; les cartes gardent leur hauteur. */
+.balances {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+/* En-tête et cartes sont, dans la maquette, des enfants directs du contenu : même écart de 16. */
+.applications {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* List header 17:529 : titre à gauche, « View all » à droite. */
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* « My applications » 17:530 : 16 · 600, text/primary. */
+.listTitle {
+  margin: 0;
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
