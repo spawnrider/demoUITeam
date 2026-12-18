@@ -5,15 +5,27 @@ import styles from './DataTable.module.css'
 export type DataTableAlign = 'start' | 'center' | 'end'
 export type DataTableEmphasis = 'primary' | 'secondary'
 export type DataTableDensity = 'compact' | 'comfortable'
+/** Part de la largeur du tableau, padding compris (`'22.13%'`). */
+export type DataTableRelativeWidth = `${number}%`
 
 export interface DataTableColumn<Row> {
   key: string
   header: ReactNode
   /**
-   * Largeur du contenu de la colonne en px (largeur de la cellule Figma, padding non compris).
+   * Largeur de la colonne :
+   * - nombre : largeur fixe du contenu en px (largeur de la cellule Figma, padding non compris) ;
+   * - pourcentage (`'22.13%'`) : part de la largeur du tableau, padding compris. Le tableau passe
+   *   en disposition fluide : les colonnes gardent leurs proportions quelle que soit la largeur
+   *   de la carte, sans descendre sous la largeur de leur contenu (ni sous `minWidth`).
+   *   Pour reprendre la maquette : largeur de la colonne à 1440 px ÷ largeur du tableau.
    * Sans largeur, la colonne prend la place restante (en général la dernière).
    */
-  width?: number
+  width?: number | DataTableRelativeWidth
+  /**
+   * Largeur minimale du contenu des cellules en px (padding non compris), pour les colonnes
+   * relatives. Sans elle, le minimum est la largeur du contenu le plus large qui ne se coupe pas.
+   */
+  minWidth?: number
   align?: DataTableAlign
   /**
    * Texte par défaut des cellules : `secondary` (14 · 400 text-secondary, dates, nombres) ou
@@ -86,6 +98,7 @@ export function DataTable<Row>({
   className,
 }: DataTableProps<Row>) {
   const classes = [styles.root, className].filter(Boolean).join(' ')
+  const fluid = columns.some((column) => typeof column.width === 'string')
 
   if (loading) {
     return (
@@ -100,6 +113,7 @@ export function DataTable<Row>({
                 key={column.key}
                 width={column.skeleton?.width ?? 110}
                 height={column.skeleton?.height ?? 12}
+                className={styles.skeletonBlock}
               />
             ))}
           </div>
@@ -127,7 +141,7 @@ export function DataTable<Row>({
 
   return (
     <div className={classes}>
-      <table className={styles.table} data-density={density}>
+      <table className={styles.table} data-density={density} data-layout={fluid ? 'fluid' : undefined}>
         <caption className={styles.visuallyHidden}>{caption}</caption>
         <thead>
           <tr>
@@ -161,7 +175,10 @@ export function DataTable<Row>({
                     className={alignClass[column.align ?? 'start']}
                     data-emphasis={column.emphasis ?? 'secondary'}
                   >
-                    <div className={styles.cell}>
+                    <div
+                      className={styles.cell}
+                      style={column.minWidth ? { minWidth: column.minWidth } : undefined}
+                    >
                       {column.render ? column.render(row) : cellValue(row, column.key)}
                     </div>
                   </td>

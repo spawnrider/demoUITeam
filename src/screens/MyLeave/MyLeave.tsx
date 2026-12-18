@@ -75,12 +75,13 @@ const statusOptions: SelectOption[] = [
   ...leaveStatuses.map((status) => ({ value: status, label: statusLabels[status] })),
 ]
 
-// Largeurs des cellules 4:103 à 4:110 ; blocs de chargement 9:382 à 9:386.
+// Largeurs des cellules 4:103 à 4:110 (202, 182, 72 et 142 px padding compris sur un tableau de
+// 750 à 1440 px), en proportions ; blocs de chargement 9:382 à 9:386.
 const columns: DataTableColumn<LeaveApplication>[] = [
-  { key: 'leaveType', header: 'Leave type', width: 170, emphasis: 'primary', skeleton: { width: 110 } },
-  { key: 'dates', header: 'Dates', width: 170, skeleton: { width: 120 } },
-  { key: 'days', header: 'Days', width: 60, skeleton: { width: 30 } },
-  { key: 'appliedOn', header: 'Applied on', width: 130, skeleton: { width: 90 } },
+  { key: 'leaveType', header: 'Leave type', width: '26.93%', emphasis: 'primary', skeleton: { width: 110 } },
+  { key: 'dates', header: 'Dates', width: '24.27%', skeleton: { width: 120 } },
+  { key: 'days', header: 'Days', width: '9.6%', skeleton: { width: 30 } },
+  { key: 'appliedOn', header: 'Applied on', width: '18.93%', skeleton: { width: 90 } },
   {
     key: 'status',
     header: 'Status',
