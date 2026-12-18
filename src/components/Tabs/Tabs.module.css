@@ -1,0 +1,51 @@
+/* Tabs (10:986) : rangée alignée en haut, écart 24, bordure basse border-default. */
+.tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+/* Onglets du tiroir de notifications (26:1277) : écart 20, retrait 24. */
+.tabs[data-variant='inset'] {
+  gap: var(--space-5);
+  padding-inline: var(--space-6);
+}
+
+/* Tab : colonne, écart 10 entre le libellé et le trait de 2 px (transparent si inactif).
+ * Aucun hover dessiné (Q8) ; focus = anneau global. */
+.tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: var(--font-body-medium);
+  cursor: pointer;
+}
+
+.tab::after {
+  content: '';
+  align-self: stretch;
+  height: var(--space-0-5);
+  background: transparent;
+}
+
+.tab[aria-selected='true'] {
+  color: var(--color-brand-600);
+  font: var(--font-body-semibold);
+}
+
+.tab[aria-selected='true']::after {
+  background: var(--color-brand-600);
+}
+
+/* Label (26:1277) : libellé et compteur, écart 6. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  white-space: nowrap;
+}

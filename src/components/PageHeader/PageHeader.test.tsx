@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { PageHeader } from './PageHeader.tsx'
+import { Breadcrumb } from '../Breadcrumb/Breadcrumb.tsx'
 import { Button } from '../Button/Button.tsx'
 
 describe('PageHeader', () => {
@@ -21,5 +22,32 @@ describe('PageHeader', () => {
     const { container } = render(<PageHeader title="Leave" />)
     expect(container.querySelectorAll('p')).toHaveLength(0)
     expect(screen.queryByRole('button')).not.toBeInTheDocument()
+  })
+
+  it('affiche le fil d’Ariane avant le titre', () => {
+    render(
+      <PageHeader
+        title="Apply for leave"
+        breadcrumb={<Breadcrumb items={[{ label: 'My leave', href: '#/leave' }, { label: 'Apply for leave' }]} />}
+      />,
+    )
+    const nav = screen.getByRole('navigation', { name: 'Breadcrumb' })
+    const heading = screen.getByRole('heading', { level: 1, name: 'Apply for leave' })
+    expect(nav.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('accepte plusieurs actions', () => {
+    render(
+      <PageHeader
+        title="Attendance"
+        actions={
+          <>
+            <Button variant="secondary">Export</Button>
+            <Button iconStart="plus">Add employee</Button>
+          </>
+        }
+      />,
+    )
+    expect(screen.getAllByRole('button')).toHaveLength(2)
   })
 })
