@@ -351,3 +351,10 @@
   padding: 0;
   list-style: none;
 }
+
+/* --- WeeklyHoursChart (UIT-31) --- */
+
+/* Contenu de la carte « Hours this week » 25:965 : 340 − 2 × 20 − 2 × 1 = 298 px. */
+.weeklyChartWidth {
+  width: 298px;
+}

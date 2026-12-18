@@ -1,0 +1,37 @@
+/* Stats 25:819 : 4 cartes de statistique, colonnes égales, écart 16. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Lower 25:844 : Daily log fluide et Hours this week de 340 px (valeur sans token), écart 24,
+ * hauteurs naturelles. */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: var(--space-6);
+}
+
+/* En-tête du Daily log 25:846 : padding 14/20, contre 16/20 pour les autres cartes à plat. */
+.logCard > div.logHeader {
+  padding-block: var(--space-3-5);
+}
+
+/* « Times are in IST » 25:848 : 12 · 400 text-secondary. */
+.hint {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
+
+/* Hours this week 25:965 : padding 20, écart 16. */
+section.weekCard {
+  gap: var(--space-4);
+}
+
+/* 25:970 : 12 · 400 text-secondary. */
+.weekLabel {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
