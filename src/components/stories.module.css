@@ -358,3 +358,10 @@
 .upcomingWidth {
   width: 360px;
 }
+
+/* Contenu d'exemple du tiroir : marges de l'en-tête (24). */
+.drawerText {
+  padding-inline: var(--space-6);
+  font: var(--font-body);
+  color: var(--color-text-secondary);
+}
