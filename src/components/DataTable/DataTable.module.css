@@ -33,10 +33,10 @@
   padding-inline-end: var(--space-5);
 }
 
-/* En-tête (4:101, 6:429, 10:637) : fond bg/app, padding 10/20, Caption / 12 Medium
- * text-secondary. La bordure haute est comptée dans la hauteur de 36 : padding haut réduit de 1. */
+/* En-tête (4:101, 6:429, 10:637, 25:854) : fond bg/app, padding 10/20, Caption / 12 Medium
+ * text-secondary. La bordure s'ajoute au padding : 36 px en interligne auto, 37 px en Style guide. */
 .table th {
-  padding-block: calc(var(--space-2-5) - 1px) var(--space-2-5);
+  padding-block: var(--space-2-5);
   background: var(--color-bg-app);
   color: var(--color-text-secondary);
   font: var(--font-caption-medium);

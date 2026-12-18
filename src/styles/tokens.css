@@ -147,3 +147,29 @@
   --opacity-disabled: 0.45; /* Button/primary (disabled) 9:524 · opacité 0.45 */
   --color-scrim: color-mix(in srgb, var(--color-text-primary) 45%, transparent); /* Scrim 26:1270 · text/primary à 45 % = rgb(2 16 36 / 0.45) */
 }
+
+/*
+ * Interligne « auto » (UIT-46) — la maquette compte deux familles d'écrans :
+ *   - Dashboard 24:735, Attendance 25:736, Payslips 25:989, tiroir de notifications 26:1272 :
+ *     interlignes du Style guide (valeurs de :root ci-dessus) ;
+ *   - My Leave 4:2 (+ 9:174, 9:295, 9:541, fond de 26:1112), Apply for leave 5:44 (+ 9:424) :
+ *     interligne automatique d'Inter (hauteur de ligne calculée par Figma ≈ 1,21 × la taille).
+ * Ce périmètre reprend les hauteurs relevées sur les nœuds texte de la seconde famille ; comme les
+ * contrôles tirent leur hauteur du padding + de l'interligne, il donne aussi leurs hauteurs
+ * (bouton 37 px 4:58, champ 39 px 5:107, recherche 35 px 4:38, en-tête de tableau 36 px 4:101).
+ * Activé par `AppShell leading="auto"` sur la top bar et le contenu ; la sidebar garde ses hauteurs fixes.
+ */
+[data-leading='auto'] {
+  --font-display: 600 32px/39px var(--font-family-base); /* 32 Semi Bold auto · valeurs de solde 4:65 (h 39) */
+  --font-heading: 600 24px/29px var(--font-family-base); /* 24 Semi Bold auto · titre « My leave » 4:56 (h 29) */
+  --font-title: 600 18px/22px var(--font-family-base); /* 18 Semi Bold auto · interligne auto d'Inter (h 22) */
+  --font-subtitle: 600 16px/19px var(--font-family-base); /* 16 Semi Bold auto · « My applications » 4:96 (h 19) */
+  --font-body: 400 14px/17px var(--font-family-base); /* 14 Regular auto · cellules 4:114, recherche 4:38 (h 17) */
+  --font-body-medium: 500 14px/17px var(--font-family-base); /* 14 Medium auto · cellules de tableau 4:112 (h 17) */
+  --font-body-semibold: 600 14px/17px var(--font-family-base); /* 14 Semi Bold auto · Button/primary 4:58 (h 17) */
+  --font-label: 500 13px/16px var(--font-family-base); /* 13 Medium auto · libellés de champ 5:105 (h 16) */
+  --font-caption: 400 12px/15px var(--font-family-base); /* 12 Regular auto · « 4 of 12 days used » (h 15) */
+  --font-caption-medium: 500 12px/15px var(--font-family-base); /* 12 Medium auto · en-têtes de tableau 4:103, Status badge (h 15) */
+  --font-caption-semibold: 600 12px/15px var(--font-family-base); /* 12 Semi Bold auto · pastille de rôle 4:44, initiales (h 15) */
+  --font-overline: 500 10px/12px var(--font-family-base); /* 10 Medium auto · mois des dates « DEC » 4:181 (h 12) */
+}

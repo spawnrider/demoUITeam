@@ -56,6 +56,17 @@ describe('tokens.css', () => {
     expect(value('--font-micro-semibold')).toMatch(/^600 11px\/13px/)
   })
 
+  it("redéfinit les interlignes dans le périmètre « auto » des écrans My Leave et Apply (UIT-46)", () => {
+    const block = tokensCss.match(/\[data-leading='auto'\]\s*\{([^}]*)\}/)?.[1] ?? ''
+    const auto = (name: string) => block.match(new RegExp(`${name}:\\s*([^;]*);`))?.[1]
+    expect(auto('--font-heading')).toMatch(/^600 24px\/29px/)
+    expect(auto('--font-body')).toMatch(/^400 14px\/17px/)
+    expect(auto('--font-body-semibold')).toMatch(/^600 14px\/17px/)
+    expect(auto('--font-label')).toMatch(/^500 13px\/16px/)
+    expect(auto('--font-caption-medium')).toMatch(/^500 12px\/15px/)
+    expect(auto('--font-display')).toMatch(/^600 32px\/39px/)
+  })
+
   it('complète les espacements et les rayons', () => {
     expect(value('--space-10')).toBe('40px')
     expect(value('--space-12')).toBe('48px')

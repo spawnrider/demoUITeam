@@ -33,4 +33,22 @@ describe('AppShell', () => {
     expect(screen.getByRole('complementary', { name: 'Navigation' })).toBeInTheDocument()
     expect(container.firstElementChild).toHaveClass('extra')
   })
+
+  it("active l'interligne auto sur la top bar et le contenu, pas sur la sidebar", () => {
+    const { container, rerender } = render(
+      <AppShell sidebar={null} topbar={<header>Top bar</header>}>
+        contenu
+      </AppShell>,
+    )
+    expect(container.querySelector('[data-leading]')).toBeNull()
+    rerender(
+      <AppShell sidebar={null} topbar={<header>Top bar</header>} leading="auto">
+        contenu
+      </AppShell>,
+    )
+    const scope = container.querySelector('[data-leading="auto"]')
+    expect(scope).toContainElement(screen.getByRole('banner'))
+    expect(scope).toContainElement(screen.getByRole('main'))
+    expect(scope).not.toContainElement(screen.getByRole('complementary'))
+  })
 })

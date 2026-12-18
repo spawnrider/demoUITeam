@@ -164,6 +164,7 @@ export function MyLeave({
 
   return (
     <AppShell
+      leading="auto"
       sidebar={
         <Sidebar
           items={employeeNavItems}

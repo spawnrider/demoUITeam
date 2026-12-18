@@ -10,17 +10,30 @@ export interface AppShellProps {
   children: ReactNode
   /** Nom accessible du `<aside>`. */
   sidebarLabel?: string
+  /**
+   * Interlignes de la top bar et du contenu : `style-guide` (Dashboard 24:735, Attendance, Payslips)
+   * ou `auto`, l'interligne automatique d'Inter des écrans My Leave 4:2 et Apply for leave 5:44.
+   */
+  leading?: 'style-guide' | 'auto'
   className?: string
 }
 
 /** Gabarit des écrans desktop (Employee / Dashboard 24:735) : sidebar à gauche, top bar et contenu à droite. */
-export function AppShell({ sidebar, topbar, children, sidebarLabel = 'Sidebar', className }: AppShellProps) {
+export function AppShell({
+  sidebar,
+  topbar,
+  children,
+  sidebarLabel = 'Sidebar',
+  leading = 'style-guide',
+  className,
+}: AppShellProps) {
   return (
     <div className={className ? `${styles.shell} ${className}` : styles.shell}>
       <aside className={styles.sidebar} aria-label={sidebarLabel}>
         {sidebar}
       </aside>
-      <div className={styles.main}>
+      {/* Les tokens `--font-*` sont redéfinis par `[data-leading='auto']` (tokens.css). */}
+      <div className={styles.main} data-leading={leading === 'auto' ? 'auto' : undefined}>
         {topbar}
         <main className={styles.content}>{children}</main>
       </div>
