@@ -13,6 +13,7 @@ import { StatCard } from '../../components/StatCard/StatCard.tsx'
 import { TextLink } from '../../components/TextLink/TextLink.tsx'
 import { ToastRegion, type ToastItem } from '../../components/Toast/ToastRegion.tsx'
 import { useToasts } from '../../components/Toast/useToasts.ts'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { TopBar } from '../../components/TopBar/TopBar.tsx'
 import { WhoIsOutCard, type WhoIsOutPerson } from '../../components/WhoIsOutCard/WhoIsOutCard.tsx'
 import { approvedToast } from './approvedToast.ts'
@@ -54,6 +55,8 @@ export interface PendingLeaveRequest {
 export interface LeaveOverviewData {
   user: HrUser
   hasUnreadNotifications: boolean
+  /** Notifications RH du tiroir de la cloche (Q2) ; sans elles, la cloche ne fait que signaler. */
+  notifications?: NotificationData[]
   stats: LeaveOverviewStat[]
   /** Identifiant de la statistique « Pending approvals », décrémentée à chaque approbation (Q6). */
   pendingStatId?: string
@@ -180,6 +183,7 @@ export function LeaveOverview({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />
