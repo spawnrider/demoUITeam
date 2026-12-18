@@ -1,0 +1,63 @@
+/* Inline alert : padding 10/12, écart 8, rayon 8 (5:129, 5:180, 6:572, 9:509, 25:987). */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2-5) var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+/* Boîte de la hauteur d'une ligne de texte : l'icône reste centrée sur la première ligne. */
+.icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--space-4);
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  font: var(--font-label-strong);
+}
+
+/* Texte 12 (5:180, 6:572, 9:509, 25:987). */
+.sm .body {
+  font: var(--font-caption);
+}
+
+/* Texte 13 (5:129). */
+.md .body {
+  font: var(--font-body-sm);
+}
+
+/* Tons : fond, texte et icône. */
+.info {
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+}
+
+.info .icon {
+  color: var(--color-brand-600);
+}
+
+.success {
+  background: var(--color-status-approved-bg);
+  color: var(--color-status-approved-fg);
+}
+
+.warning {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending-fg);
+}
+
+.danger {
+  background: var(--color-status-rejected-bg);
+  color: var(--color-status-rejected-fg);
+}

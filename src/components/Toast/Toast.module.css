@@ -1,0 +1,78 @@
+/* Zone des toasts (Q7) : fixe en bas à droite, à 32 px des bords ; les toasts s'empilent vers le haut. */
+.region {
+  position: fixed;
+  right: var(--space-8);
+  bottom: var(--space-8);
+  z-index: 10; /* sans token : au-dessus du contenu et de la sidebar */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-3);
+  max-width: calc(100vw - 2 * var(--space-8));
+  pointer-events: none;
+}
+
+.region > * {
+  pointer-events: auto;
+}
+
+/* Toast / Success (9:698, 10:1322) : padding 16, écart 12, rayon 12, contour border/default, ombre overlay.
+ * Le contour s'ajoute à la hauteur : le padding vertical perd 1 px pour garder les 68 px du nœud
+ * (la largeur, elle, suit le texte et correspond déjà). */
+.toast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: calc(var(--space-4) - 1px) var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* Pastille 28 × 28 (sans token) avec l'icône check 16. */
+.badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+}
+
+.success .badge {
+  background: var(--color-status-approved-bg);
+  color: var(--color-status-approved-fg);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+  min-width: 0;
+}
+
+.title {
+  font: var(--font-body-semibold);
+  color: var(--color-text-primary);
+}
+
+.description {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
+
+/* Fermeture : icône x 16 text/secondary, sans fond ni contour (Q5 : focus = anneau global). */
+.close {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
