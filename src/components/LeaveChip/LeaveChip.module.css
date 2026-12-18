@@ -1,0 +1,50 @@
+/* Leave chip 10:449 : padding 3/6, rayon 4, 11 · 500 (interligne auto), pleine largeur de la cellule.
+ * 3 px est hors grille et reste local (Q12). */
+.chip {
+  display: block;
+  padding: 3px var(--space-1-5);
+  border-radius: var(--radius-xs);
+  background: var(--chip-bg);
+  color: var(--chip-fg);
+  font: var(--font-micro-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* En attente 10:502 : contour pointillé 1 px qui s'ajoute à la hauteur (21 px contre 19). */
+.chip[data-pending] {
+  border: 1px dashed var(--chip-fg);
+}
+
+.chip[data-type='casual'] {
+  --chip-bg: var(--color-type-casual-bg);
+  --chip-fg: var(--color-type-casual-fg);
+}
+
+.chip[data-type='sick'] {
+  --chip-bg: var(--color-type-sick-bg);
+  --chip-fg: var(--color-type-sick-fg);
+}
+
+.chip[data-type='earned'] {
+  --chip-bg: var(--color-type-earned-bg);
+  --chip-fg: var(--color-type-earned-fg);
+}
+
+.chip[data-type='holiday'] {
+  --chip-bg: var(--color-type-holiday-bg);
+  --chip-fg: var(--color-type-holiday-fg);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

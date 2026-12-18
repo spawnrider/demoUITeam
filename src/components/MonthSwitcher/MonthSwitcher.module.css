@@ -1,0 +1,14 @@
+/* Month switcher 10:402 : rangée centrée, écart 8. */
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Month 10:407 : padding horizontal 8 ; « December 2026 » 16 · 600 text/primary. */
+.month {
+  padding-inline: var(--space-2);
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}

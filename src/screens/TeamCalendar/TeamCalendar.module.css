@@ -1,0 +1,14 @@
+/* Controls 10:401 : rangée centrée, sélecteur de mois (10:402) à gauche, filtres (10:413) à droite. */
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+}
+
+/* Filters 10:413 : écart 8. */
+.filters {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
