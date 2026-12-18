@@ -1,0 +1,74 @@
+/* Ellipse 25:822, 10:385, 26:1296 : cercle plein (--dot-fg) ou fond clair + contour 1 px (--dot-bg / --dot-fg).
+ * Sans teinte claire (accent), le point contouré reste plein. */
+.dot {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--dot-fg);
+}
+
+.dot[data-size='6'] {
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+}
+
+.dot[data-size='10'] {
+  width: var(--space-2-5);
+  height: var(--space-2-5);
+}
+
+.dot[data-outlined] {
+  border: 1px solid var(--dot-fg);
+  background: var(--dot-bg, var(--dot-fg));
+}
+
+.dot[data-tone='brand'] {
+  --dot-fg: var(--color-brand-600);
+  --dot-bg: var(--color-brand-50);
+}
+
+.dot[data-tone='accent'] {
+  --dot-fg: var(--color-accent-500);
+}
+
+.dot[data-tone='approved'] {
+  --dot-fg: var(--color-status-approved-fg);
+  --dot-bg: var(--color-status-approved-bg);
+}
+
+.dot[data-tone='pending'] {
+  --dot-fg: var(--color-status-pending-fg);
+  --dot-bg: var(--color-status-pending-bg);
+}
+
+.dot[data-tone='rejected'] {
+  --dot-fg: var(--color-status-rejected-fg);
+  --dot-bg: var(--color-status-rejected-bg);
+}
+
+.dot[data-tone='cancelled'] {
+  --dot-fg: var(--color-status-cancelled-fg);
+  --dot-bg: var(--color-status-cancelled-bg);
+}
+
+.dot[data-tone='casual'] {
+  --dot-fg: var(--color-type-casual-fg);
+  --dot-bg: var(--color-type-casual-bg);
+}
+
+.dot[data-tone='sick'] {
+  --dot-fg: var(--color-type-sick-fg);
+  --dot-bg: var(--color-type-sick-bg);
+}
+
+.dot[data-tone='earned'] {
+  --dot-fg: var(--color-type-earned-fg);
+  --dot-bg: var(--color-type-earned-bg);
+}
+
+.dot[data-tone='holiday'] {
+  --dot-fg: var(--color-type-holiday-fg);
+  --dot-bg: var(--color-type-holiday-bg);
+}

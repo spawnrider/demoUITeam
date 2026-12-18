@@ -1,0 +1,33 @@
+/* Toggle on 10:1016 : 36 × 20, padding 2, rayon 999, pastille 16 bg/surface.
+ * Off (Q8, non dessiné) : fond border/strong, pastille à gauche. */
+.switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  width: 36px;
+  height: 20px;
+  padding: var(--space-0-5);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--color-border-strong);
+  cursor: pointer;
+}
+
+.switch[aria-checked='true'] {
+  justify-content: flex-end;
+  background: var(--color-brand-600);
+}
+
+.thumb {
+  width: var(--space-4);
+  height: var(--space-4);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-surface);
+}
+
+/* Désactivé (non dessiné) : même opacité que Button/primary (disabled) 9:524. */
+.switch:disabled {
+  opacity: var(--opacity-disabled);
+  cursor: default;
+}
