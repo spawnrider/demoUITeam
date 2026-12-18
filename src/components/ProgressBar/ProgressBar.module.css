@@ -12,3 +12,19 @@
   border-radius: var(--radius-xs);
   background: var(--color-accent-500);
 }
+
+/* Mini-barre de solde (10:655) : 64 × 4, rayon 2. */
+.sm {
+  width: var(--space-16);
+  height: var(--space-1);
+  border-radius: var(--radius-2xs);
+}
+
+.sm > .fill {
+  border-radius: var(--radius-2xs);
+}
+
+/* Solde faible (10:545) : remplissage status/rejected-fg. */
+.danger > .fill {
+  background: var(--color-danger);
+}

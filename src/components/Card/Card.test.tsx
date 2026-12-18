@@ -19,6 +19,24 @@ describe('Card', () => {
     expect(container.firstElementChild?.className).toMatch(/flush/)
   })
 
+  it('applique la variante spacieuse', () => {
+    const { container } = render(<Card variant="spacious">Contenu</Card>)
+    expect(container.firstElementChild).toHaveAttribute('data-variant', 'spacious')
+    expect(container.firstElementChild?.className).toMatch(/spacious/)
+  })
+
+  it('a le ton default sans option et applique le ton inverse', () => {
+    const { container, rerender } = render(<Card>Contenu</Card>)
+    expect(container.firstElementChild).toHaveAttribute('data-tone', 'default')
+    rerender(
+      <Card variant="spacious" tone="inverse">
+        Contenu
+      </Card>,
+    )
+    expect(container.firstElementChild).toHaveAttribute('data-tone', 'inverse')
+    expect(container.firstElementChild?.className).toMatch(/inverse/)
+  })
+
   it('prend le titre de son en-tête comme nom accessible', () => {
     render(
       <Card aria-labelledby="t">

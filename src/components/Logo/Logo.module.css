@@ -1,0 +1,50 @@
+/* Logo (0:686) : padding 8, écart 10, repère 32 et logotype 18 · 700. */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  padding: var(--space-2);
+}
+
+/* Repère : carré 32, brand-600, rayon 8, « C » 16 · 700 inverse. */
+.mark {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-600);
+  color: var(--color-text-inverse);
+  font: var(--font-subtitle);
+  font-weight: var(--font-weight-bold);
+}
+
+.wordmark {
+  color: var(--color-text-primary);
+  font: var(--font-title-bold);
+}
+
+/* Inverse (24:689), sur le panneau de marque brand/600 : sans padding, écart 12. */
+.inverse {
+  gap: var(--space-3);
+  padding: 0;
+}
+
+/* Repère 40 (sans token), fond surface, rayon 10, « C » 20 · 700 brand-600 (20 px sans token). */
+.inverse .mark {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm-plus);
+  background: var(--color-bg-surface);
+  color: var(--color-brand-600);
+  font: var(--font-title-bold);
+  font-size: 20px;
+}
+
+/* Logotype 22 · 700 inverse (24:692). */
+.inverse .wordmark {
+  color: var(--color-text-inverse);
+  font: var(--font-logo-lg);
+}

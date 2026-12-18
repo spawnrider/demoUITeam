@@ -14,11 +14,12 @@ const meta = {
     ),
   ],
   args: { children: 'View all' },
+  argTypes: { weight: { control: 'inline-radio', options: ['medium', 'semibold'] } },
   parameters: {
     docs: {
       description: {
         component:
-          'Lien texte des en-têtes de carte (24:860, 24:882, 24:902) : `<a>` avec `href`, `<button>` sinon.',
+          'Lien texte des en-têtes de carte (24:860, 24:882, 24:902 ; semibold 6:179) : `<a>` avec `href`, `<button>` sinon.',
       },
     },
   },
@@ -30,3 +31,6 @@ type Story = StoryObj<typeof meta>
 
 export const Link: Story = { args: { href: '#leave-balance' } }
 export const Action: Story = { args: { children: 'Team calendar', onClick: fn() } }
+
+// « View all » de la carte Pending requests (6:179) : 13 · 600.
+export const Semibold: Story = { args: { href: '#pending-requests', weight: 'semibold' } }

@@ -7,14 +7,34 @@
   white-space: nowrap;
 }
 
+/* Statuts (25:864, 25:888, 26:963) : Caption / 12 Medium. */
+.chip[data-weight='medium'] {
+  font: var(--font-caption-medium);
+}
+
+/* Pastille de rôle (24:794) : 12 · 600. */
+.chip[data-weight='semibold'] {
+  font: var(--font-caption-semibold);
+}
+
 .chip[data-tone='success'] {
   background: var(--color-status-approved-bg);
   color: var(--color-status-approved-fg);
-  font: var(--font-caption-medium);
 }
 
 .chip[data-tone='brand'] {
   background: var(--color-brand-50);
   color: var(--color-brand-700);
-  font: var(--font-caption-semibold);
+}
+
+/* « Late » (25:888), « Probation » (26:1096) : couleurs du statut pending. */
+.chip[data-tone='warning'] {
+  background: var(--color-status-pending-bg);
+  color: var(--color-status-pending-fg);
+}
+
+/* « In progress » (25:864) : couleurs du statut cancelled. */
+.chip[data-tone='neutral'] {
+  background: var(--color-status-cancelled-bg);
+  color: var(--color-status-cancelled-fg);
 }

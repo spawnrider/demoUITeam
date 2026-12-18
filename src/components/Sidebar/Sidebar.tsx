@@ -1,5 +1,6 @@
 import { useId, type MouseEventHandler } from 'react'
 import type { IconName } from '../Icon/glyphs.tsx'
+import { Logo } from '../Logo/Logo.tsx'
 import { NavItem } from '../NavItem/NavItem.tsx'
 import { SidebarProfile } from '../SidebarProfile/SidebarProfile.tsx'
 import styles from './Sidebar.module.css'
@@ -51,13 +52,7 @@ export function Sidebar({
 
   return (
     <div className={className ? `${styles.sidebar} ${className}` : styles.sidebar}>
-      {/* Logo (0:686) : repère « C » et logotype, non interactifs dans la maquette. */}
-      <div className={styles.logo}>
-        <span className={styles.mark} aria-hidden="true">
-          C
-        </span>
-        <span className={styles.brand}>Cadence</span>
-      </div>
+      <Logo className={styles.logo} />
 
       <nav className={styles.nav} aria-label={label}>
         <span id={groupId} className={styles.groupLabel}>

@@ -22,4 +22,17 @@ describe('SearchField', () => {
     fireEvent.change(input, { target: { value: 'Annual leave' } })
     expect(onChange).toHaveBeenCalledOnce()
   })
+
+  it('applique la variante toolbar', () => {
+    const { container } = render(<SearchField variant="toolbar" placeholder="Search employee" />)
+    const field = container.firstElementChild
+    expect(field).toHaveAttribute('data-variant', 'toolbar')
+    expect(field?.className).toMatch(/toolbar/)
+    expect(screen.getByRole('searchbox', { name: 'Search employee' })).toBeInTheDocument()
+  })
+
+  it('garde la variante default de la top bar sans option', () => {
+    const { container } = render(<SearchField />)
+    expect(container.firstElementChild).toHaveAttribute('data-variant', 'default')
+  })
 })

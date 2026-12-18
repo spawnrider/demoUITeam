@@ -16,4 +16,15 @@ describe('TextLink', () => {
     fireEvent.click(button)
     expect(onClick).toHaveBeenCalledOnce()
   })
+
+  it('applique la graisse semibold, en lien comme en bouton', () => {
+    const { rerender } = render(
+      <TextLink href="/leave" weight="semibold">
+        View all
+      </TextLink>,
+    )
+    expect(screen.getByRole('link').className).toMatch(/semibold/)
+    rerender(<TextLink weight="semibold">View all</TextLink>)
+    expect(screen.getByRole('button').className).toMatch(/semibold/)
+  })
 })

@@ -20,14 +20,15 @@ const meta = {
   ],
   args: { variant: 'padded', children: null },
   argTypes: {
-    variant: { control: 'inline-radio', options: ['padded', 'flush'] },
+    variant: { control: 'inline-radio', options: ['padded', 'spacious', 'flush'] },
+    tone: { control: 'inline-radio', options: ['default', 'inverse'] },
     children: { control: false },
   },
   parameters: {
     docs: {
       description: {
         component:
-          'Carte du dashboard (24:844 rembourrée, 24:899 à plat) et son en-tête `CardHeader` (24:845, 24:900). Les lignes de liste se placent dans un `<ul>` enfant.',
+          'Carte (24:844 rembourrée, 5:103 spacieuse, 24:899 à plat ; ton inverse 25:1112) et son en-tête `CardHeader` (24:845, 24:900). Les lignes de liste se placent dans un `<ul>` enfant.',
       },
     },
   },
@@ -107,6 +108,58 @@ export const HeaderWithoutAction: Story = {
     <div className={styles.cardRow2}>
       <Card {...args}>
         <CardHeader title="Announcements" />
+      </Card>
+    </div>
+  ),
+}
+
+/** Spacieuse : padding 24, écart 16 (« Leave details » 5:103, résumé 5:152). Contenu factice. */
+export const Spacious: Story = {
+  args: { variant: 'spacious' },
+  render: (args) => (
+    <div className={styles.cardSpacious}>
+      <Card {...args} aria-labelledby="card-details">
+        <CardHeader title="Leave details" titleId="card-details" />
+        <p className={styles.note}>Form fields go here (LeaveRequestForm, O4).</p>
+      </Card>
+    </div>
+  ),
+}
+
+/** Inverse : « Net pay » (25:1112), 340 × 261, padding 24. Contenu factice de NetPayCard (O8). */
+export const Inverse: Story = {
+  args: { variant: 'spacious', tone: 'inverse' },
+  render: (args) => (
+    <div className={styles.cardNetPay}>
+      <Card {...args} aria-label="Net pay, November">
+        <p className={styles.inverseLabel}>Net pay, November</p>
+        <p className={styles.inverseAmount}>₹62,400</p>
+        <dl className={styles.inverseRows}>
+          <div>
+            <dt>Year to date earned</dt>
+            <dd>₹8,58,000</dd>
+          </div>
+          <div>
+            <dt>Tax deducted so far</dt>
+            <dd>₹1,17,920</dd>
+          </div>
+          <div>
+            <dt>Bank account</dt>
+            <dd>HDFC ····4417</dd>
+          </div>
+        </dl>
+      </Card>
+    </div>
+  ),
+}
+
+/** Inverse avec CardHeader : le titre passe en texte inverse. */
+export const InverseWithHeader: Story = {
+  args: { variant: 'spacious', tone: 'inverse' },
+  render: (args) => (
+    <div className={styles.cardNetPay}>
+      <Card {...args}>
+        <CardHeader title="Net pay" />
       </Card>
     </div>
   ),
