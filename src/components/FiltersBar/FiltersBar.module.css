@@ -1,0 +1,14 @@
+/* Filters (6:406), Toolbar (10:616, 26:925) : ligne, écart 8, éléments centrés, retour à la
+ * ligne si la place manque. */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Le SearchField est fluide : la barre lui donne sa largeur (300 en 26:926, 280 en 10:617). */
+.bar > [data-variant='toolbar'] {
+  flex: 0 0 var(--filters-bar-search-width);
+}

@@ -108,6 +108,7 @@
   --space-4: 16px; /* 16 (23:898) */
   --space-6: 24px; /* 24 (23:901) */
   --space-8: 32px; /* 32 (23:904) */
+  --space-10: 40px; /* écart des blocs de la ligne de squelettes 9:381 (grille de 8) */
   --space-12: 48px; /* padding vertical de l'état vide 9:266 (grille de 8) */
   --space-16: 64px; /* padding du panneau de marque 24:685 (grille de 8) */
 

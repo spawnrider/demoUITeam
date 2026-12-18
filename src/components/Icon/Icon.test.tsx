@@ -33,6 +33,7 @@ describe('Icon', () => {
       'eye',
       'chevron-left',
       'chevron-right',
+      'calendar-empty',
     ])
   })
 
@@ -45,7 +46,7 @@ describe('Icon', () => {
     expect(svg?.children.length).toBeGreaterThan(0)
   })
 
-  it.each([12, 14, 16, 18, 20] as const)('rend la taille %i px sur une grille 24', (size) => {
+  it.each([12, 14, 16, 18, 20, 24] as const)('rend la taille %i px sur une grille 24', (size) => {
     const { container } = render(<Icon name="plus" size={size} />)
     const svg = container.querySelector('svg')
     expect(svg).toHaveAttribute('width', String(size))

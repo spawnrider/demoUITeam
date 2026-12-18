@@ -1,0 +1,53 @@
+/* Largeurs des cartes de la maquette : My applications 4:94 et Pending requests 6:176 (752),
+ * Requests table 6:423 (712), Daily log 25:845 (772), Employees table 26:939 (1136). */
+.width752 {
+  width: 752px;
+}
+
+.width712 {
+  width: 712px;
+}
+
+.width772 {
+  width: 772px;
+}
+
+.width1136 {
+  width: 1136px;
+}
+
+/* Cellule personne des tableaux RH (6:435, 26:953), en attendant PersonCell (UIT-26) :
+ * avatar 32, écart 10, nom 14 · 500 et ligne secondaire 12. */
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+.personText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.personName {
+  color: var(--color-text-primary);
+  font: var(--font-body-medium);
+}
+
+.personSecondary {
+  color: var(--color-text-secondary);
+  font: var(--font-caption);
+}
+
+/* Actions de ligne (6:191) : Approve / Reject sm, écart 8. */
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* « Times are in IST » (25:848) : Body 13 secondaire. */
+.hint {
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}

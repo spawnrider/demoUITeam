@@ -22,7 +22,7 @@ const meta = {
   args: { name: 'grid', size: 20 },
   argTypes: {
     name: { control: 'select', options: iconNames },
-    size: { control: 'select', options: [12, 14, 16, 18, 20] satisfies IconSize[] },
+    size: { control: 'select', options: [12, 14, 16, 18, 20, 24] satisfies IconSize[] },
     title: { control: 'text' },
   },
   parameters: {
@@ -69,6 +69,7 @@ export const Lock: Story = { args: { name: 'lock', size: 18 } }
 export const Eye: Story = { args: { name: 'eye', size: 18 } }
 export const ChevronLeft: Story = { args: { name: 'chevron-left', size: 16 }, parameters: { tone: 'primary' } }
 export const ChevronRight: Story = { args: { name: 'chevron-right', size: 16 }, parameters: { tone: 'primary' } }
+export const CalendarEmpty: Story = { args: { name: 'calendar-empty', size: 24 }, parameters: { tone: 'brand' } }
 
 // Variantes 18 px des actions rapides (24:822, 24:815).
 export const ClockQuickAction: Story = { args: { name: 'clock', size: 18 }, parameters: { tone: 'brand' } }
