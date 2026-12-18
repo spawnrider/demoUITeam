@@ -35,7 +35,10 @@ export function AppShell({
       {/* Les tokens `--font-*` sont redéfinis par `[data-leading='auto']` (tokens.css). */}
       <div className={styles.main} data-leading={leading === 'auto' ? 'auto' : undefined}>
         {topbar}
-        <main className={styles.content}>{children}</main>
+        {/* Zone défilante atteignable au clavier, même sans contrôle dans le contenu (axe scrollable-region-focusable). */}
+        <main className={styles.content} tabIndex={0}>
+          {children}
+        </main>
       </div>
     </div>
   )

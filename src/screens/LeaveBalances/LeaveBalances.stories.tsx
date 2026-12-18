@@ -4,7 +4,7 @@ import { LeaveBalances } from './LeaveBalances.tsx'
 import { leaveBalances } from '../../mocks/leaveBalances.ts'
 
 const meta = {
-  title: 'Écrans/Leave balances',
+  title: 'Écrans/LeaveBalances',
   component: LeaveBalances,
   globals: { viewport: { value: 'desktop' } },
   args: {

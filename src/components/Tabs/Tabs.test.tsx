@@ -79,7 +79,7 @@ describe('Tabs', () => {
         onChange={() => {}}
       />,
     )
-    expect(screen.getByRole('tab', { name: 'Unread, 2' })).toHaveTextContent('Unread2')
+    expect(screen.getByRole('tab', { name: 'Unread 2' })).toHaveTextContent('Unread 2')
     expect(screen.getByRole('tablist')).toHaveAttribute('data-variant', 'inset')
   })
 })

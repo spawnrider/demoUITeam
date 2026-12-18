@@ -15,7 +15,7 @@ describe('NotificationsPanel', () => {
     render(<NotificationsPanel {...props} />)
     const dialog = screen.getByRole('dialog', { name: 'Notifications' })
     expect(within(dialog).getByRole('tab', { name: 'All' })).toHaveAttribute('aria-selected', 'true')
-    expect(within(dialog).getByRole('tab', { name: 'Unread, 2' })).toHaveAttribute('aria-selected', 'false')
+    expect(within(dialog).getByRole('tab', { name: 'Unread 2' })).toHaveAttribute('aria-selected', 'false')
     expect(within(dialog).getAllByRole('listitem')).toHaveLength(6)
     expect(within(dialog).getAllByRole('img', { name: 'Unread' })).toHaveLength(2)
   })
@@ -23,7 +23,7 @@ describe('NotificationsPanel', () => {
   it('filtre les non lues avec l’onglet Unread', () => {
     const onFilterChange = vi.fn()
     render(<NotificationsPanel {...props} onFilterChange={onFilterChange} />)
-    fireEvent.click(screen.getByRole('tab', { name: 'Unread, 2' }))
+    fireEvent.click(screen.getByRole('tab', { name: 'Unread 2' }))
     expect(onFilterChange).toHaveBeenCalledWith('unread')
     const items = screen.getAllByRole('listitem')
     expect(items).toHaveLength(2)

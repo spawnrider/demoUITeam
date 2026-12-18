@@ -329,6 +329,7 @@ export function AllLeaveRequests({
                 <EmptyState
                   icon="calendar-empty"
                   title="No matching requests"
+                  headingLevel={2}
                   description="Change the filters to see more leave requests."
                 />
               }

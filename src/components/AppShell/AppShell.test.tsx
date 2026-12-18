@@ -15,6 +15,15 @@ describe('AppShell', () => {
     expect(within(screen.getByRole('main')).getByRole('heading', { name: 'Good morning' })).toBeInTheDocument()
   })
 
+  it('rend le contenu défilant atteignable au clavier', () => {
+    render(
+      <AppShell sidebar={null} topbar={null}>
+        contenu sans contrôle
+      </AppShell>,
+    )
+    expect(screen.getByRole('main')).toHaveAttribute('tabindex', '0')
+  })
+
   it('ne double pas le landmark de la top bar', () => {
     const { container } = render(
       <AppShell sidebar={null} topbar={<header>Top bar</header>}>

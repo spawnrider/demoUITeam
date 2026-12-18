@@ -73,7 +73,6 @@ export function Tabs({ items, value, onChange, label, variant = 'default', idPre
             id={idPrefix ? tabId(idPrefix, item.id) : undefined}
             aria-controls={idPrefix ? tabPanelId(idPrefix, item.id) : undefined}
             aria-selected={selected}
-            aria-label={item.count !== undefined ? `${item.label}, ${item.count}` : undefined}
             tabIndex={selected ? 0 : -1}
             className={styles.tab}
             onClick={() => onChange(item.id)}
@@ -82,9 +81,12 @@ export function Tabs({ items, value, onChange, label, variant = 'default', idPre
             <span className={styles.label}>
               {item.label}
               {item.count !== undefined && (
-                <Chip tone="brand" weight="medium">
-                  {item.count}
-                </Chip>
+                <>
+                  {/* Espace lue entre libellé et compteur (« Unread 2 »), sans effet dans la ligne flex. */}{' '}
+                  <Chip tone="brand" weight="medium">
+                    {item.count}
+                  </Chip>
+                </>
               )}
             </span>
           </button>

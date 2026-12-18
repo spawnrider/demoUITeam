@@ -47,7 +47,7 @@ describe('AllLeaveRequests', () => {
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Department' }), { target: { value: 'design' } })
     expect(screen.queryByRole('table')).toBeNull()
-    expect(screen.getByRole('heading', { name: 'No matching requests' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'No matching requests' })).toBeInTheDocument()
 
     fireEvent.change(screen.getByRole('combobox', { name: 'Status' }), { target: { value: 'all' } })
     fireEvent.change(screen.getByRole('combobox', { name: 'Leave type' }), { target: { value: 'all' } })
