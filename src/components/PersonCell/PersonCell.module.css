@@ -37,3 +37,22 @@
 .cell[data-size='sm'] .secondary {
   line-height: normal;
 }
+
+/* Employee 6:548 (panneau de revue) : avatar 40, écart 12, texte écart 2 ; nom 6:552 15 · 600
+ * text-primary et ligne 6:553 12 · 400, interlignes auto (18 / 15). Le 15 px n'a pas de style
+ * texte : valeur locale (Q12). */
+.cell[data-size='lg'] {
+  gap: var(--space-3);
+}
+
+.cell[data-size='lg'] .text {
+  gap: var(--space-0-5);
+}
+
+.cell[data-size='lg'] .name {
+  font: var(--font-weight-semibold) 15px/normal var(--font-family-base);
+}
+
+.cell[data-size='lg'] .secondary {
+  line-height: normal;
+}
