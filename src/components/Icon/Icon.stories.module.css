@@ -10,6 +10,14 @@
   color: var(--color-text-secondary);
 }
 
+.tone[data-tone='primary'] {
+  color: var(--color-text-primary);
+}
+
+.tone[data-tone='danger'] {
+  color: var(--color-status-rejected-fg);
+}
+
 .tone[data-tone='brand'] {
   color: var(--color-brand-600);
 }

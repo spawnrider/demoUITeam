@@ -2,11 +2,11 @@ import { useId } from 'react'
 import { glyphs, type IconName } from './glyphs.tsx'
 import styles from './Icon.module.css'
 
-export type IconSize = 16 | 18 | 20
+export type IconSize = 14 | 16 | 18 | 20
 
 export interface IconProps {
   name: IconName
-  /** Taille en px : 16 (champ, bouton), 18 (action rapide), 20 (navigation, barre du haut). */
+  /** Taille en px : 14 (bouton `sm`), 16 (champ, bouton), 18 (action rapide), 20 (navigation, barre du haut). */
   size?: IconSize
   /** Nom accessible, seulement si l'icône porte du sens seule. Sinon l'icône est décorative. */
   title?: string
