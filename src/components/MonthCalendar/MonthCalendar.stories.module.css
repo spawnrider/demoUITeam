@@ -1,0 +1,7 @@
+/* Largeur de la grille dans l'écran 10:320 (1440 − 240 − 2 × 32). */
+.frame {
+  width: 1136px;
+  padding: var(--space-6);
+  box-sizing: content-box;
+  background: var(--color-bg-app);
+}
