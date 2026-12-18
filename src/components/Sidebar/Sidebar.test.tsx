@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { Sidebar } from './Sidebar.tsx'
 import { employeeFooterItems, employeeNavItems } from './employeeNav.ts'
+import { hrFooterItems, hrNavItems, hrUser } from './hrNav.ts'
 
 const user = { name: 'Priya Nair', role: 'Product designer', initials: 'PN' }
 
@@ -56,5 +57,22 @@ describe('Sidebar', () => {
     expect(screen.getByText('Cadence')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Priya Nair Product designer' }))
     expect(onUserClick).toHaveBeenCalledOnce()
+  })
+
+  it('variante HR : 7 entrées, Leave courante', () => {
+    render(<Sidebar items={hrNavItems} footerItems={hrFooterItems} active="leave" user={hrUser} />)
+    const links = within(screen.getByRole('list', { name: 'Menu' })).getAllByRole('link')
+    expect(links.map((link) => link.textContent)).toEqual([
+      'Dashboard',
+      'Employees',
+      'Attendance',
+      'Leave',
+      'Payroll',
+      'Reports',
+      'Settings',
+    ])
+    expect(screen.getByRole('link', { name: 'Leave' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: 'Leave' })).toHaveAttribute('href', '#/hr/leave')
+    expect(screen.getByText('Anita Rao')).toBeInTheDocument()
   })
 })

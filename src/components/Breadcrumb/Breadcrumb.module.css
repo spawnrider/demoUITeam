@@ -1,0 +1,32 @@
+/* Breadcrumb (5:97) : rangée, écart 6, texte 13 interligne auto (16). */
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: 0;
+  list-style: none;
+  font: var(--font-body-sm);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+/* Parents et séparateur : 13 · 400 text-secondary. Aucun hover dessiné (Q8). */
+.link,
+.separator {
+  color: var(--color-text-secondary);
+}
+
+.link {
+  text-decoration: none;
+}
+
+/* Page courante : 13 · 500 text-primary. */
+.current {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}

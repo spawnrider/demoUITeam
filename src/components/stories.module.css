@@ -185,3 +185,57 @@
   display: flex;
   height: 900px;
 }
+
+/* --- Navigation (UIT-25) --- */
+
+/* Tiroir de notifications (26:1277) : onglets sur 439 px, fond surface. */
+.drawerWidth {
+  width: 439px;
+  background: var(--color-bg-surface);
+}
+
+/* Pied de tableau (10:908) : 1134 px, dans une carte à plat de 1136 px (bordures de 1 px). */
+.tableFooterWidth {
+  width: 1134px;
+  background: var(--color-bg-surface);
+}
+
+/* Filtre « December 2026 » (25:815) : contenu factice de la story, le sélecteur de mois relève d'un
+ * autre ticket. Padding 9/12, écart 6, contour border-strong, 13 · 500. */
+.fakeFilter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1-5);
+  padding: calc(var(--space-2) + 1px) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: var(--font-label);
+}
+
+.fakeFilter svg {
+  color: var(--color-text-secondary);
+}
+
+/* Légende du calendrier (10:397) : contenu factice de la story (atome Dot, UIT-22). Écart 16. */
+.fakeLegend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.fakeLegend span {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1-5);
+}
+
+.fakeLegend i {
+  width: 10px;
+  height: 10px;
+  border: 1px solid;
+  border-radius: var(--radius-full);
+}
