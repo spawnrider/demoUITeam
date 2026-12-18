@@ -63,3 +63,57 @@ export const employeeNotifications: NotificationData[] = [
     unread: false,
   },
 ]
+
+/* Notifications RH mockées d'Anita Rao (Q2 : tiroir de la cloche sur les écrans RH), même date : 2 non lues. */
+export const hrNotifications: NotificationData[] = [
+  {
+    id: 'hr-request-priya',
+    icon: 'calendar',
+    tone: 'brand',
+    title: 'New leave request',
+    body: 'Priya Nair requested Casual leave for 28–29 Dec.',
+    time: '1 hour ago',
+    dateTime: '2026-12-14T08:00',
+    unread: true,
+  },
+  {
+    id: 'hr-request-arjun',
+    icon: 'calendar',
+    tone: 'brand',
+    title: 'New leave request',
+    body: 'Arjun Deshmukh requested Sick leave for today, 14 Dec.',
+    time: '3 hours ago',
+    dateTime: '2026-12-14T06:00',
+    unread: true,
+  },
+  {
+    id: 'hr-approved-kavya',
+    icon: 'check',
+    tone: 'success',
+    title: 'Leave approved',
+    body: 'Rahul Mehta approved Kavya Menon’s Sick leave on 11 Dec.',
+    time: '11 Dec',
+    dateTime: '2026-12-11',
+    unread: false,
+  },
+  {
+    id: 'hr-holiday-christmas',
+    icon: 'calendar',
+    tone: 'brand',
+    title: 'Holiday reminder',
+    body: 'The office is closed on Friday, 25 Dec for Christmas Day.',
+    time: '10 Dec',
+    dateTime: '2026-12-10',
+    unread: false,
+  },
+  {
+    id: 'hr-policy-carry-forward',
+    icon: 'file',
+    tone: 'neutral',
+    title: 'Policy update published',
+    body: 'Earned leave carry-forward is now up to 10 days.',
+    time: '1 Dec',
+    dateTime: '2026-12-01',
+    unread: false,
+  },
+]

@@ -5,6 +5,17 @@
   min-width: 1280px;
 }
 
+/* Sign in (mise en page propre sous 1024 px) et coque mobile sous 768 px (Q4) : pleine largeur. */
+.fluid {
+  min-width: 0;
+}
+
+/* Frames mobiles forcées par `?view=mobile` sur un écran large : largeur de la frame 17:484 (390 px). */
+.mobileFrame {
+  max-width: 390px;
+  margin-inline: auto;
+}
+
 /* Page des tokens : barre de liens visible au-dessus de la page. */
 .demoNav {
   display: flex;
@@ -44,10 +55,27 @@
   clip-path: none;
 }
 
-.skipNav ul {
+.frames ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+
+/* Bascule Employé / RH : espace courant en gras. */
+.spaces {
+  display: flex;
+  gap: var(--space-4);
+}
+
+.spaces a[aria-current] {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+/* Les 19 frames, par groupe, en colonnes. */
+.frames {
+  display: flex;
+  gap: var(--space-6);
   padding-top: var(--space-2);
   border-top: 1px solid var(--color-border-default);
 }

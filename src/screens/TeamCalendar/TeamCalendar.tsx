@@ -8,6 +8,7 @@ import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { Select } from '../../components/Select/Select.tsx'
 import { Sidebar } from '../../components/Sidebar/Sidebar.tsx'
 import { hrFooterItems, hrNavItems } from '../../components/Sidebar/hrNav.ts'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { TopBar } from '../../components/TopBar/TopBar.tsx'
 import styles from './TeamCalendar.module.css'
 
@@ -50,6 +51,8 @@ export interface Holiday {
 export interface TeamCalendarData {
   user: HrUser
   hasUnreadNotifications: boolean
+  /** Notifications RH du tiroir de la cloche (Q2) ; sans elles, la cloche ne fait que signaler. */
+  notifications?: NotificationData[]
   /** Date du jour figée (`AAAA-MM-JJ`) : mois affiché au départ et cible de « Today ». */
   today: string
   departments: Department[]
@@ -128,6 +131,7 @@ export function TeamCalendar({ data, onSearch, onOpenNotifications, onUserClick 
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

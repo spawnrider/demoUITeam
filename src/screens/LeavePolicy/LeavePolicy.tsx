@@ -11,6 +11,7 @@ import { hrFooterItems, hrNavItems } from '../../components/Sidebar/hrNav.ts'
 import { Switch } from '../../components/Switch/Switch.tsx'
 import { TabPanel } from '../../components/Tabs/TabPanel.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { TopBar } from '../../components/TopBar/TopBar.tsx'
 import { UpcomingCard, type UpcomingEvent } from '../../components/UpcomingCard/UpcomingCard.tsx'
 import styles from './LeavePolicy.module.css'
@@ -49,6 +50,8 @@ export interface CompanyHoliday {
 export interface LeavePolicyData {
   user: HrUser
   hasUnreadNotifications: boolean
+  /** Notifications RH du tiroir de la cloche (Q2) ; sans elles, la cloche ne fait que signaler. */
+  notifications?: NotificationData[]
   /** Année des jours fériés affichés (« Company holidays 2026 »). */
   year: number
   leaveTypes: LeaveTypePolicy[]
@@ -199,6 +202,7 @@ export function LeavePolicy({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />
