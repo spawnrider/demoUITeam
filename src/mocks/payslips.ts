@@ -1,10 +1,12 @@
 /* Données mockées de l'écran Payslips (25:989), sans backend. Montants en roupies. */
 import type { PayslipsData } from '../screens/Payslips/Payslips.tsx'
 import { user } from './dashboard.ts'
+import { employeeNotifications } from './notifications.ts'
 
 export const payslips: PayslipsData = {
   user,
   hasUnreadNotifications: true,
+  notifications: employeeNotifications,
   /** Bulletin du mois (25:1072, 25:1112). */
   latest: {
     id: '2026-11',

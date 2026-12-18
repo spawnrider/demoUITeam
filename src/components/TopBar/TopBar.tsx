@@ -27,6 +27,8 @@ export interface TopBarProps {
   onSearch?: (query: string) => void
   /** Clic sur la cloche (en plus de l'ouverture du panneau si `notifications` est fourni). */
   onOpenNotifications?: () => void
+  /** Ouvre le panneau des notifications au premier rendu (frame 26:1112 de l'app de démo). */
+  defaultNotificationsOpen?: boolean
   searchPlaceholder?: string
   className?: string
 }
@@ -39,12 +41,13 @@ export function TopBar({
   notifications,
   onSearch,
   onOpenNotifications,
+  defaultNotificationsOpen = false,
   searchPlaceholder,
   className,
 }: TopBarProps) {
   const [query, setQuery] = useState('')
   const [items, setItems] = useState(notifications)
-  const [panelOpen, setPanelOpen] = useState(false)
+  const [panelOpen, setPanelOpen] = useState(defaultNotificationsOpen)
   const unread = items ? items.some((item) => item.unread) : hasUnread
 
   const openNotifications = () => {

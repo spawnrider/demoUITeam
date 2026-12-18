@@ -6,6 +6,7 @@ import { CardHeader } from '../../components/Card/CardHeader.tsx'
 import { DataTable, type DataTableColumn } from '../../components/DataTable/DataTable.tsx'
 import { IconButton } from '../../components/IconButton/IconButton.tsx'
 import { NetPayCard } from '../../components/NetPayCard/NetPayCard.tsx'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { PayslipCard, type PayslipLine } from '../../components/PayslipCard/PayslipCard.tsx'
 import {
@@ -43,6 +44,8 @@ export interface PayslipSummary {
 export interface PayslipsData {
   user: DashboardUser
   hasUnreadNotifications: boolean
+  /** Notifications ouvertes depuis la cloche (26:1112, Q2) ; le point non lu en découle alors. */
+  notifications?: NotificationData[]
   latest: Payslip
   yearToDateEarned: number
   taxDeductedSoFar: number
@@ -130,6 +133,7 @@ export function Payslips({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

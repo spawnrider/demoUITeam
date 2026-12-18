@@ -3,6 +3,7 @@ import type { LeaveRequestDraft, LeaveTypeOption } from '../components/LeaveRequ
 import type { ApprovalStep } from '../components/ApprovalSteps/ApprovalSteps.tsx'
 import type { ApplyForLeaveData } from '../screens/ApplyForLeave/ApplyForLeave.tsx'
 import { user } from './dashboard.ts'
+import { employeeNotifications } from './notifications.ts'
 
 /** Types de congé et soldes, cohérents avec « Leave balance » du dashboard (24:857). Unpaid : sans limite (Q5). */
 export const leaveTypes: LeaveTypeOption[] = [
@@ -37,6 +38,7 @@ export const insufficientBalanceDraft: LeaveRequestDraft = { ...leaveRequestDraf
 export const applyForLeave: ApplyForLeaveData = {
   user,
   hasUnreadNotifications: true,
+  notifications: employeeNotifications,
   leaveTypes,
   holidays: companyHolidays,
   approvalSteps,

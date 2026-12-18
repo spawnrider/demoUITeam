@@ -1,5 +1,10 @@
 /* Liens de l'app de démo (hors maquette). */
 
+/* Écrans desktop seulement (Q4) : largeur minimale 1280 px, défilement horizontal en dessous. */
+.app {
+  min-width: 1280px;
+}
+
 /* Page des tokens : barre de liens visible au-dessus de la page. */
 .demoNav {
   display: flex;
@@ -16,21 +21,38 @@
   color: var(--color-brand-600);
 }
 
-/* Dashboard : liens masqués visuellement, affichés en surimpression quand l'un d'eux a le focus. */
-.skipNav a {
+/* Écrans : barre de démo masquée visuellement, affichée en surimpression dès qu'un de ses liens a le focus
+ * (premier arrêt clavier), pour ne pas modifier les écrans de la maquette. */
+.skipNav {
   position: fixed;
   top: var(--space-2);
   left: var(--space-2);
   z-index: 1;
-  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-sm);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-overlay);
   font: var(--font-label);
-  clip-path: inset(50%);
   white-space: nowrap;
+  clip-path: inset(50%);
 }
 
-.skipNav a:focus-visible {
+.skipNav:focus-within {
   clip-path: none;
+}
+
+.skipNav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-default);
+}
+
+/* Identifiant du nœud Figma de la frame. */
+.node {
+  color: var(--color-text-secondary);
 }

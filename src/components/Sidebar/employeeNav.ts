@@ -1,6 +1,6 @@
 import type { SidebarItem } from './Sidebar.tsx'
 
-// Entrées de la variante Employee (22:700). Les cibles des liens sont factices (Q10).
+// Entrées de la variante Employee (22:700), reliées aux routes de l'app de démo (`src/routes.ts`).
 
 export type EmployeeSection = 'dashboard' | 'my-leave' | 'attendance' | 'payslips' | 'documents'
 

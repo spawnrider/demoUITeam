@@ -1,10 +1,12 @@
 /* Données mockées de l'écran Attendance (25:736), sans backend. Date figée au 14 décembre 2026 (Q13). */
 import { user } from './dashboard.ts'
 import type { AttendanceData } from '../screens/Attendance/Attendance.tsx'
+import { employeeNotifications } from './notifications.ts'
 
 export const attendance: AttendanceData = {
   user,
   hasUnreadNotifications: true,
+  notifications: employeeNotifications,
   month: '2026-12',
   months: [
     { value: '2026-12', label: 'December 2026' },

@@ -7,6 +7,7 @@ import { Chip, type ChipTone } from '../../components/Chip/Chip.tsx'
 import { DataTable, type DataTableColumn } from '../../components/DataTable/DataTable.tsx'
 import type { DotTone } from '../../components/Dot/Dot.tsx'
 import { InlineAlert } from '../../components/InlineAlert/InlineAlert.tsx'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { Select, type SelectOption } from '../../components/Select/Select.tsx'
 import { Sidebar } from '../../components/Sidebar/Sidebar.tsx'
@@ -58,6 +59,8 @@ export interface AttendanceWeek {
 export interface AttendanceData {
   user: DashboardUser
   hasUnreadNotifications: boolean
+  /** Notifications ouvertes depuis la cloche (26:1112, Q2) ; le point non lu en découle alors. */
+  notifications?: NotificationData[]
   /** Mois affiché (valeur d'une option de `months`). */
   month: string
   months: SelectOption[]
@@ -127,6 +130,7 @@ export function Attendance({
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

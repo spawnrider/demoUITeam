@@ -9,6 +9,7 @@ import {
   type LeaveRequestDraft,
   type LeaveTypeOption,
 } from '../../components/LeaveRequestForm/leaveDays.ts'
+import type { NotificationData } from '../../components/NotificationsPanel/NotificationsPanel.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { RequestSummaryCard } from '../../components/RequestSummaryCard/RequestSummaryCard.tsx'
 import { Sidebar } from '../../components/Sidebar/Sidebar.tsx'
@@ -21,6 +22,8 @@ import styles from './ApplyForLeave.module.css'
 export interface ApplyForLeaveData {
   user: DashboardUser
   hasUnreadNotifications: boolean
+  /** Notifications ouvertes depuis la cloche (26:1112, Q2) ; le point non lu en découle alors. */
+  notifications?: NotificationData[]
   leaveTypes: LeaveTypeOption[]
   /** Jours fériés ISO exclus du décompte (Q5). */
   holidays: string[]
@@ -75,6 +78,7 @@ export function ApplyForLeave({ data, onSubmit, onCancel, onSearch, onOpenNotifi
           role={user.role}
           user={{ name: user.name, initials: user.initials }}
           hasUnread={data.hasUnreadNotifications}
+          notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
         />

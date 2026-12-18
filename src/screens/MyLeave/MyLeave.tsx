@@ -65,6 +65,8 @@ export interface MyLeaveProps {
   onApplyForLeave?: MouseEventHandler<HTMLButtonElement>
   onSearch?: (query: string) => void
   onOpenNotifications?: () => void
+  /** Ouvre le tiroir des notifications au premier rendu (26:1112). */
+  defaultNotificationsOpen?: boolean
   onUserClick?: MouseEventHandler<HTMLButtonElement>
 }
 
@@ -127,6 +129,7 @@ export function MyLeave({
   onApplyForLeave,
   onSearch,
   onOpenNotifications,
+  defaultNotificationsOpen,
   onUserClick,
 }: MyLeaveProps) {
   const { user } = data
@@ -178,6 +181,7 @@ export function MyLeave({
           notifications={data.notifications}
           onSearch={onSearch}
           onOpenNotifications={onOpenNotifications}
+          defaultNotificationsOpen={defaultNotificationsOpen}
         />
       }
     >
