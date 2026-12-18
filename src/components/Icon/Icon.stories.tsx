@@ -22,7 +22,7 @@ const meta = {
   args: { name: 'grid', size: 20 },
   argTypes: {
     name: { control: 'select', options: iconNames },
-    size: { control: 'select', options: [14, 16, 18, 20] satisfies IconSize[] },
+    size: { control: 'select', options: [12, 14, 16, 18, 20] satisfies IconSize[] },
     title: { control: 'text' },
   },
   parameters: {
@@ -73,6 +73,7 @@ export const ClockQuickAction: Story = { args: { name: 'clock', size: 18 }, para
 export const PlusQuickAction: Story = { args: { name: 'plus', size: 18 }, parameters: { tone: 'brand' } }
 
 // Tailles.
+export const Size12: Story = { args: { name: 'check', size: 12 } }
 export const Size14: Story = { args: { size: 14 } }
 export const Size16: Story = { args: { size: 16 } }
 export const Size18: Story = { args: { size: 18 } }
@@ -81,13 +82,14 @@ export const Size20: Story = { args: { size: 20 } }
 // État porteur de sens : nom accessible au lieu de aria-hidden.
 export const WithTitle: Story = { args: { name: 'bell', title: 'Notifications' } }
 
-// Vue d'ensemble : chaque glyphe aux quatre tailles.
+// Vue d'ensemble : chaque glyphe aux cinq tailles.
 export const Catalogue: Story = {
   render: () => (
     <table className={styles.catalogue}>
       <thead>
         <tr>
           <th scope="col">name</th>
+          <th scope="col">12</th>
           <th scope="col">14</th>
           <th scope="col">16</th>
           <th scope="col">18</th>
@@ -100,7 +102,7 @@ export const Catalogue: Story = {
             <th scope="row">
               <code>{name}</code>
             </th>
-            {([14, 16, 18, 20] as const).map((size) => (
+            {([12, 14, 16, 18, 20] as const).map((size) => (
               <td key={size}>
                 <Icon name={name} size={size} />
               </td>

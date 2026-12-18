@@ -1,0 +1,26 @@
+/* Date 4:181 : 48 × 48, auto layout vertical centré sans écart, fond brand/50, rayon 8, texte brand/700. */
+.tile {
+  display: inline-flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-12);
+  height: var(--space-12);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-50);
+  color: var(--color-brand-700);
+}
+
+/* 4:182 : 16 · 600, interligne auto (19) → `normal`, comme Figma. */
+.day {
+  font: var(--font-subtitle);
+  line-height: normal;
+}
+
+/* 4:183 : 10 · 500, interligne auto (12), majuscules, sans approche (≠ Overline). */
+.month {
+  font: var(--font-overline);
+  line-height: normal;
+  text-transform: uppercase;
+}

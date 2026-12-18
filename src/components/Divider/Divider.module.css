@@ -1,0 +1,22 @@
+/* Line 5:146 : 1 px border/default, étiré sur la largeur. */
+.line {
+  display: block;
+  flex: 1;
+  height: 1px;
+  margin: 0;
+  border: 0;
+  background: var(--color-border-default);
+}
+
+/* Divider 24:728 : trait | « or » | trait, écart 12, centrés verticalement. */
+.labelled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* « or » : Caption / 12 Regular (23:854), text/secondary. */
+.label {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}

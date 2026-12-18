@@ -1,0 +1,26 @@
+/* Carte de solde en chargement 9:356 : 272 px, padding 20, écart 12, contour border/default, rayon 12.
+ * Dans Figma le contour ne décale pas le contenu : padding réduit de 1 px. Hauteur de 142 px,
+ * étirée par la rangée des soldes. */
+.balance {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: 272px;
+  height: 142px;
+  padding: calc(var(--space-5) - 1px);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-surface);
+}
+
+/* Ligne de tableau en chargement 9:381 : 750 px, padding 20, écart 40, bordure haute. */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  width: 750px;
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+  background: var(--color-bg-surface);
+}
