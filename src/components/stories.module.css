@@ -300,6 +300,7 @@
   min-height: 320px;
   padding: var(--space-6);
   background: var(--color-bg-app);
+}
 
 /* --- Molécules d'affichage (UIT-26) --- */
 
@@ -349,4 +350,12 @@
 .plainList {
   padding: 0;
   list-style: none;
+}
+
+/* --- Formulaire de demande (UIT-30) --- */
+
+/* Carte du formulaire dans l'écran 5:44 : 752 px. */
+.leaveFormSlot {
+  display: flex;
+  width: 752px;
 }
