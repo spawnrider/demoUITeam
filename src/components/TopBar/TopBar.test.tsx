@@ -1,6 +1,7 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { TopBar } from './TopBar.tsx'
+import { employeeNotifications } from '../../mocks/notifications.ts'
 
 const user = { name: 'Priya Nair', initials: 'PN' }
 
@@ -35,4 +36,34 @@ describe('TopBar', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Notifications' }))
     expect(onOpenNotifications).toHaveBeenCalledOnce()
   })
+
+  it('ouvre NotificationsPanel à la cloche quand des notifications sont fournies', () => {
+    const onOpenNotifications = vi.fn()
+    render(
+      <TopBar role="Employee" user={user} notifications={employeeNotifications} onOpenNotifications={onOpenNotifications} />,
+    )
+    expect(screen.queryByRole('dialog')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications, unread' }))
+    expect(onOpenNotifications).toHaveBeenCalledOnce()
+    expect(screen.getByRole('dialog', { name: 'Notifications' })).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+  })
+
+  it('déduit le point des notifications : il disparaît quand la dernière non lue est lue', () => {
+    render(<TopBar role="Employee" user={user} notifications={employeeNotifications.slice(0, 1)} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Notifications, unread' }))
+    const dialog = screen.getByRole('dialog')
+    fireEvent.click(within(dialog).getByRole('button', { name: /Leave request submitted/ }))
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Close' }))
+    expect(screen.getByRole('button', { name: 'Notifications' })).toHaveAttribute('data-unread', 'false')
+  })
+
+  it('ignore hasUnread quand des notifications sont fournies', () => {
+    const read = employeeNotifications.map((notification) => ({ ...notification, unread: false }))
+    render(<TopBar role="Employee" user={user} hasUnread notifications={read} />)
+    expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument()
+  })
 })
+
