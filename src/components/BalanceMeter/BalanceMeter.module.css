@@ -1,0 +1,33 @@
+/* Balance 10:651 : colonne, écart 5 — valeur locale hors grille (Q12). */
+.meter {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+/* Value 10:652 : chiffres alignés en bas, écart 4. */
+.value {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-1);
+}
+
+/* 10:653 : 14 · 600 text-primary, interligne auto (17). */
+.remaining {
+  font: var(--font-body-semibold);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
+
+/* 10:654 : 12 · 400 text-secondary, interligne auto (15). */
+.total {
+  font: var(--font-caption);
+  line-height: normal;
+  color: var(--color-text-secondary);
+}
+
+/* Solde faible 10:785 : valeur status/rejected-fg (la barre passe en `tone="danger"`). */
+.meter[data-low] .remaining {
+  color: var(--color-danger);
+}

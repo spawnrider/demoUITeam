@@ -1,0 +1,49 @@
+/* Les étapes sont des enfants directs du résumé 5:152 : même écart vertical de 16. */
+.steps {
+  display: flex;
+  flex-direction: column;
+  /* Les étapes épousent leur contenu (5:169 : 140 px). */
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+/* Step 5:169 : pastille et texte centrés, écart 10. */
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+}
+
+/* Dot 5:175 (à venir) : disque 20, contour 1 px border/strong. */
+.marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+}
+
+/* Dot 5:170 (faite) : disque brand/600, coche 12 blanche. */
+.step[data-done] .marker {
+  border-color: var(--color-brand-600);
+  background: var(--color-brand-600);
+  color: var(--color-text-inverse);
+}
+
+/* 5:176 : 13 · 400 text-secondary, interligne auto (16). */
+.label {
+  font: var(--font-body-sm);
+  color: var(--color-text-secondary);
+}
+
+/* 5:173 : 13 · 500 text-primary, interligne auto (16). */
+.step[data-done] .label {
+  font: var(--font-label);
+  line-height: normal;
+  color: var(--color-text-primary);
+}
