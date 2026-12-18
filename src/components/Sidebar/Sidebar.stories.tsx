@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { fn } from 'storybook/test'
 import { Sidebar } from './Sidebar.tsx'
 import { employeeFooterItems, employeeNavItems } from './employeeNav.ts'
+import { hrFooterItems, hrNavItems, hrUser } from './hrNav.ts'
 import styles from '../stories.module.css'
 
 const meta = {
@@ -68,4 +69,21 @@ export const Focus: Story = {
   args: { active: 'dashboard' },
   play: ({ canvasElement }) => canvasElement.querySelector<HTMLElement>('a[href="#/leave"]')?.focus(),
   parameters: { docs: { description: { story: 'Anneau de focus global (brand-600), proposé faute de maquette (Q5).' } } },
+}
+
+const hrArgs = { items: hrNavItems, footerItems: hrFooterItems, user: hrUser }
+
+export const HrDashboard: Story = {
+  args: { ...hrArgs, active: 'dashboard' },
+  parameters: { docs: { description: { story: 'Sidebar / HR, Active=Dashboard (22:701). Entrées `hrNav.ts`.' } } },
+}
+
+export const HrEmployees: Story = {
+  args: { ...hrArgs, active: 'employees' },
+  parameters: { docs: { description: { story: 'Sidebar / HR, Active=Employees (22:761).' } } },
+}
+
+export const HrLeave: Story = {
+  args: { ...hrArgs, active: 'leave' },
+  parameters: { docs: { description: { story: 'Sidebar / HR, Active=Leave (22:821), instance des écrans RH (6:77).' } } },
 }

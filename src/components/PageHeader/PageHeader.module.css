@@ -6,7 +6,7 @@
   gap: var(--space-6);
 }
 
-/* Titles (24:805) : colonne, écart 4. */
+/* Titles (24:805) : colonne, écart 4 ; le fil d'Ariane (5:97) se place au-dessus du titre (5:96). */
 .titles {
   display: flex;
   flex-direction: column;
@@ -24,9 +24,10 @@
   color: var(--color-text-secondary);
 }
 
+/* Actions (25:815) : rangée alignée en haut, écart 12. */
 .actions {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--space-3);
   flex-shrink: 0;
 }
