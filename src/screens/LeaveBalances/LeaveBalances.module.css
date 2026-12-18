@@ -1,0 +1,5 @@
+/* Search 10:617 : 280 × 35, texte à 8 du haut, soit le padding 8/12 du champ par défaut, contour compris
+ * (la variante toolbar vise les 40 px de 26:926). */
+.search.search {
+  padding-block: var(--space-2);
+}
