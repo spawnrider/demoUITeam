@@ -301,3 +301,53 @@
   padding: var(--space-6);
   background: var(--color-bg-app);
 }
+
+/* --- Molécules d'affichage (UIT-26) --- */
+
+/* Carte de solde de la rangée 4:62 : 272 × 157, hauteur étirée par la rangée (avec ou sans barre). */
+.statCardRow {
+  display: flex;
+  flex-direction: column;
+  width: 272px;
+  height: 157px;
+}
+
+.statCardRow > * {
+  flex: 1;
+}
+
+/* Carte de statistique 25:820 et squelette 9:356 : 272 px, hauteur naturelle. */
+.statCardWidth {
+  width: 272px;
+}
+
+/* Carte de solde mobile 17:497 : 173 px. */
+.statCardCompactWidth {
+  width: 173px;
+}
+
+/* Contenu du résumé de demande 5:152 : 360 − 2 × 24 − 2 × 1 = 310 px. */
+.summaryContent {
+  width: 310px;
+}
+
+/* Lignes du bulletin 25:1084 : 341 px. */
+.earningsContent {
+  width: 341px;
+}
+
+/* Contenu de la carte « Net pay » 25:1112 : 292 px. */
+.netPayContent {
+  width: 292px;
+}
+
+/* Liste « Upcoming » 4:177 : 358 px. */
+.upcomingWidth {
+  width: 358px;
+}
+
+/* Liste sans puce ni retrait, pour les lignes `<li>` des stories. */
+.plainList {
+  padding: 0;
+  list-style: none;
+}
