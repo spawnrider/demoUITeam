@@ -64,6 +64,7 @@ export function ApplyForLeave({ data, onSubmit, onCancel, onSearch, onOpenNotifi
 
   return (
     <AppShell
+      leading="auto"
       sidebar={
         <Sidebar
           items={employeeNavItems}

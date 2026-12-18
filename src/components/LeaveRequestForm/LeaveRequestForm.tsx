@@ -103,6 +103,7 @@ export function LeaveRequestForm({
         {/* Cocher « Half day » ramène la fin sur le début : la demi-journée ne porte que sur un jour (Q5). */}
         <Checkbox
           label="Half day"
+          size={16}
           checked={value.halfDay}
           onChange={(event) =>
             onChange({ ...value, halfDay: event.target.checked, endDate: event.target.checked ? value.startDate : value.endDate })

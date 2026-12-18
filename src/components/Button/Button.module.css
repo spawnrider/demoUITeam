@@ -30,24 +30,13 @@
   color: var(--color-text-inverse);
 }
 
-/* Button/secondary (25:810) et Button/danger (6:582) des écrans : fond bg/surface (Q11),
- * contour 1 px border/strong. Le contour est compté dans la hauteur : padding vertical
- * réduit d'autant pour garder la hauteur du bouton primaire de même taille. */
+/* Button/secondary (25:810, 5:148) et Button/danger (6:582) des écrans : fond bg/surface (Q11),
+ * contour 1 px border/strong. Dans la maquette le contour s'ajoute à la hauteur, padding inchangé :
+ * 42 px contre 40 pour le primaire (25:810 / 24:808), 39 contre 37 en interligne auto (5:148 / 5:150). */
 .secondary,
 .danger {
   background: var(--color-bg-surface);
   border: 1px solid var(--color-border-strong);
-  padding-block: calc(var(--space-2-5) - 1px);
-}
-
-.sm.secondary,
-.sm.danger {
-  padding-block: calc(var(--space-1-5) - 1px);
-}
-
-.lg.secondary,
-.lg.danger {
-  padding-block: calc(var(--space-3) - 1px);
 }
 
 .secondary {
