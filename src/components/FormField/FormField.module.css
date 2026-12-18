@@ -1,0 +1,25 @@
+/* Field 5:105 : colonne, écart 6, largeur fluide (702 px dans la carte du formulaire 5:103). */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1-5);
+  min-width: 0;
+}
+
+/* Label / 13 Medium (23:845), text/primary. */
+.label {
+  font: var(--font-label);
+  color: var(--color-text-primary);
+}
+
+/* Aide et erreur : non dessinées. Caption / 12 (23:854), comme l'aide de la zone de dépôt 5:138. */
+.hint {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
+
+/* Erreur : même couleur que le contour du champ en erreur 9:501. */
+.error {
+  font: var(--font-caption);
+  color: var(--color-danger);
+}

@@ -1,0 +1,61 @@
+/* Control 24:704 / 24:711 : padding 11/12, écart 10, contour border/strong, rayon 8, sans fond
+ * (posé sur le panneau de connexion bg/surface). Hauteur 44 avec Body / 14 (14/20). */
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2-5);
+  width: 100%;
+  padding: calc(var(--space-2-5) + 1px) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+
+/* Q5 : anneau de focus global porté par tout le champ quand la zone de saisie a le focus clavier. */
+.control:has(.input:focus-visible) {
+  outline: 2px solid var(--color-brand-600);
+  outline-offset: 2px;
+}
+
+/* Erreur (9:501) : contour 1.5 px danger : 1 px de bordure + 0.5 px d'ombre interne, car Chromium arrondit les bordures au pixel. */
+.control[data-invalid] {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 0 0.5px var(--color-danger);
+}
+
+.control:has(.input:disabled) {
+  opacity: var(--opacity-disabled);
+}
+
+/* icon/mail 24:705, icon/lock 24:712 : 18 px, text/secondary. */
+.icon {
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+/* Bouton « eye » 24:716 : l'icône de 18 px seule, sans fond ni padding. */
+.reveal {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2xs);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}

@@ -29,7 +29,7 @@ const meta = {
     docs: {
       description: {
         component:
-          'Icônes au trait (26 glyphes) exportées du .fig. Couleur héritée (`currentColor`), décoratives par défaut (`aria-hidden`) ; `title` les rend porteuses de sens (`role="img"`).',
+          'Icônes au trait (27 glyphes) exportées du .fig. Couleur héritée (`currentColor`), décoratives par défaut (`aria-hidden`) ; `title` les rend porteuses de sens (`role="img"`).',
       },
     },
   },
@@ -42,6 +42,8 @@ type Story = StoryObj<typeof meta>
 // Glyphes, à la taille et dans le contexte de couleur de la maquette.
 export const Grid: Story = { args: { name: 'grid' }, parameters: { tone: 'brand' } }
 export const Calendar: Story = { args: { name: 'calendar' } }
+// icon/cal 5:115 : champ de date (UIT-23).
+export const CalendarBlank: Story = { args: { name: 'calendar-blank' } }
 export const Clock: Story = { args: { name: 'clock' } }
 export const Wallet: Story = { args: { name: 'wallet' } }
 export const File: Story = { args: { name: 'file' } }
