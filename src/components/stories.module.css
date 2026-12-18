@@ -373,3 +373,22 @@
 .weeklyChartWidth {
   width: 298px;
 }
+
+/* --- Écran Payslips (UIT-32) --- */
+
+/* Carte « Latest payslip » 25:1072 : 772 px. */
+.payslipCardWidth {
+  width: 772px;
+}
+
+/* Carte « Net pay » 25:1112 : 340 × 261, hauteur étirée par la rangée 25:1071. */
+.netPayCardSlot {
+  display: flex;
+  flex-direction: column;
+  width: 340px;
+  height: 261px;
+}
+
+.netPayCardSlot > * {
+  flex: 1;
+}

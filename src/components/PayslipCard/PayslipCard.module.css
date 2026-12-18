@@ -1,0 +1,62 @@
+/* Latest payslip 25:1072 : carte spacieuse (padding 24), écart vertical 20. */
+.card {
+  gap: var(--space-5);
+}
+
+/* En-tête 25:1073 : titres à gauche, bouton à droite, centrés. */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+/* Titres 25:1074 : écart 2. */
+.titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-0-5);
+}
+
+/* « November 2026 » : Subtitle / 16. */
+.month {
+  font: var(--font-subtitle);
+  color: var(--color-text-primary);
+}
+
+/* « Paid on 30 Nov 2026 » : Caption / 12 text-secondary. */
+.paidOn {
+  font: var(--font-caption);
+  color: var(--color-text-secondary);
+}
+
+/* Breakdown 25:1082 : 2 colonnes égales, écart 40. */
+.breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-10);
+}
+
+/* Colonne 25:1083 : intitulé, lignes, trait et total, écart 10. */
+.column,
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2-5);
+}
+
+/* Trait 25:1094 : le Divider s'étire en ligne (`flex: 1`) ; en colonne, il garderait une hauteur nulle. */
+.column > .divider {
+  flex: none;
+}
+
+/* « Earnings » : Label / 13 Medium text-secondary. */
+.columnTitle {
+  font: var(--font-label);
+  color: var(--color-text-secondary);
+}
+
+/* Total 25:1095 : 14 · 600. */
+.total {
+  font-weight: var(--font-weight-semibold);
+}

@@ -1,0 +1,12 @@
+/* Ligne 25:1071 : dernier bulletin (fluide) et carte « Net pay » (340), écart 24, hauteurs étirées. */
+.latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: var(--space-6);
+}
+
+/* En-tête « History » 25:1126 : padding 14/20 au lieu des 16/20 des cartes à plat
+ * (`.flush > .header`, spécificité 0,2,0 : on la dépasse sans dépendre de l'ordre des feuilles). */
+.history > .historyHeader.historyHeader {
+  padding-block: var(--space-3-5);
+}

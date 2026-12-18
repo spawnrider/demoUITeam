@@ -1,0 +1,26 @@
+/* Net pay 25:1112 : carte inverse spacieuse, écart vertical 12. La maquette n'a pas de contour :
+ * le padding de 24 est compté depuis le bord, contour de 1 px de la Card inverse compris. */
+.card.card {
+  gap: var(--space-3);
+  padding: calc(var(--space-6) - 1px);
+}
+
+/* « Net pay, November » : Label / 13 Medium brand/50. */
+.label {
+  font: var(--font-label);
+  color: var(--color-brand-50);
+}
+
+/* « ₹62,400 » : Display / 32 blanc. */
+.amount {
+  font: var(--font-display);
+  color: var(--color-text-inverse);
+}
+
+/* Lignes 25:1116 : poussées en bas de la carte, étirée par la rangée (espaceur extensible 25:1115), écart 12. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: auto;
+}
